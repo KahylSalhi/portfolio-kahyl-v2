@@ -107,14 +107,17 @@ description: "Task list for feature 002 — final art direction and project evid
 
 ### Tests for User Story 3 (write first)
 
-- [ ] T028 [P] [US3] Update `tests/unit/projects.test.ts`: `network-monitor`, `linux-diagnostic`, `bash-user-manager` have status `working-demo` and label « Démonstration réalisée »; no project has a `media` field; each `mediaIds` equals that project's gallery ids; Cisco limitations include « La configuration de Router2 n'a pas été capturée. »; VigilFlow limitations include the « PC1 » / « Imprimante » statement
-- [ ] T029 [P] [US3] Update `tests/e2e/projects.spec.ts` status expectations for the three projects and check the VigilFlow limitation text on `/projets/vigilflow`
+- [x] T028 [P] [US3] Update `tests/unit/projects.test.ts`: `network-monitor`, `linux-diagnostic`, `bash-user-manager` have status `working-demo` and label « Démonstration réalisée »; no project has a `media` field; each `mediaIds` equals that project's gallery ids; Cisco limitations include « La configuration de Router2 n'a pas été capturée. »; VigilFlow limitations include the « PC1 » / « Imprimante » statement
+  - Note: the « no `media` field » check is deferred to US5 (T041, T042): home and the project list still read those fields.
+- [x] T029 [P] [US3] Update `tests/e2e/projects.spec.ts` status expectations for the three projects and check the VigilFlow limitation text on `/projets/vigilflow`
+  - Note: the VigilFlow limitation is checked in `tests/e2e/case-study.spec.ts`.
 
 ### Implementation for User Story 3
 
-- [ ] T030 [US3] Apply `contracts/gallery-content.md` §3 to `network-monitor`, `linux-diagnostic` and `bash-user-manager` in `app/data/projects.ts`
+- [x] T030 [US3] Apply `contracts/gallery-content.md` §3 to `network-monitor`, `linux-diagnostic` and `bash-user-manager` in `app/data/projects.ts`
 - [ ] T031 [US3] Apply §3 to `cisco-rip`, `vigilflow` and `system-network-diagnostic` in `app/data/projects.ts`; remove the four `media` fields; set every `mediaIds` to the project's gallery ids; keep `contentStatus: "draft"` until owner review (T046)
-- [ ] T032 [US3] Run `tests/unit/content-validation.test.ts` and adjust only rules made obsolete by the new wording, documenting each change in the test file
+  - Partly done: §3 texts, statuses and `mediaIds` are applied; the four `media` fields stay until US5 replaces them on home and the project list.
+- [x] T032 [US3] Run `tests/unit/content-validation.test.ts` and adjust only rules made obsolete by the new wording, documenting each change in the test file
 
 **Checkpoint**: Content is evidence-based and tests reflect it
 
@@ -128,14 +131,14 @@ description: "Task list for feature 002 — final art direction and project evid
 
 ### Tests for User Story 4 (write first)
 
-- [ ] T033 [P] [US4] `tests/unit/cisco-evidence.test.ts`: every `sourceId` in `app/data/cisco-rip-evidence.ts` is a `cisco-rip` gallery id; the Router2 row has `kind: "not-captured"` and no value; values equal research R8
-- [ ] T034 [P] [US4] `tests/e2e/case-study.spec.ts`: thread and stage nodes present in reading order; « Preuves disponibles » shows stage counts; sections Contexte, Démarche, Résultat, Limites in order; Cisco table rows and « Configuration non capturée »; a source link opens the matching capture in the enlarged view; no horizontal overflow at 390 px
+- [x] T033 [P] [US4] `tests/unit/cisco-evidence.test.ts`: every `sourceId` in `app/data/cisco-rip-evidence.ts` is a `cisco-rip` gallery id; the Router2 row has `kind: "not-captured"` and no value; values equal research R8
+- [x] T034 [P] [US4] `tests/e2e/case-study.spec.ts`: thread and stage nodes present in reading order; « Preuves disponibles » shows stage counts; sections Contexte, Démarche, Résultat, Limites in order; Cisco table rows and « Configuration non capturée »; a source link opens the matching capture in the enlarged view; no horizontal overflow at 390 px
 
 ### Implementation for User Story 4
 
-- [ ] T035 [P] [US4] `app/data/cisco-rip-evidence.ts` with the rows of research R8
-- [ ] T036 [US4] `app/components/editorial/VerifiedAddressingPlan.tsx` — accessible table plus compact SVG diagram; source buttons open the lightbox at the cited capture
-- [ ] T037 [US4] Restructure `app/routes/project-detail.tsx` along the thread (header facts with `getStageCounts`, stage nodes, Cisco block after the gallery, sections, coral « Limites ») and add `app/styles/direction-a.css` imported after `gallery.css` in `app/root.tsx`; coral used only after T001 is approved
+- [x] T035 [P] [US4] `app/data/cisco-rip-evidence.ts` with the rows of research R8
+- [x] T036 [US4] `app/components/editorial/VerifiedAddressingPlan.tsx` — accessible table plus compact SVG diagram; source buttons open the lightbox at the cited capture
+- [x] T037 [US4] Restructure `app/routes/project-detail.tsx` along the thread (header facts with `getStageCounts`, stage nodes, Cisco block after the gallery, sections, coral « Limites ») and add `app/styles/direction-a.css` imported after `gallery.css` in `app/root.tsx`; coral used only after T001 is approved
 
 **Checkpoint**: Case studies follow direction A; Cisco shows only verified values
 
@@ -164,7 +167,7 @@ description: "Task list for feature 002 — final art direction and project evid
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T043 [P] Extend `tests/e2e/accessibility.spec.ts` and `tests/e2e/responsive-accessibility.spec.ts` to the seven case studies and to the open lightbox state (axe: no serious or critical violation; no overflow at 390 px)
+- [x] T043 [P] Extend `tests/e2e/accessibility.spec.ts` and `tests/e2e/responsive-accessibility.spec.ts` to the seven case studies and to the open lightbox state (axe: no serious or critical violation; no overflow at 390 px)
 - [ ] T044 [P] Add a performance check to `tests/e2e/project-gallery.spec.ts`: on a 390 px viewport, image bytes transferred before scrolling < 150 KB per case study, and cumulative layout shift from images ≈ 0 (PerformanceObserver `layout-shift` < 0.01); report the total WebP size against the 2.27 MB of sources (SC-006)
 - [ ] T045 [P] List the selectors of `app/styles/global.css` made obsolete by US2, US4 and US5 in `specs/002-direction-artistique/css-cleanup-candidates.md`, with a search for dynamic class construction for each; delete nothing
 - [ ] T046 Owner review: read each caption against its enlarged capture and confirm no masked value is visible; set `contentStatus` to `"owner-reviewed"` in `app/data/projects.ts` only for confirmed projects

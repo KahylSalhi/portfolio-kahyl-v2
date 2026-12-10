@@ -56,6 +56,24 @@ each case study's HTML contains its gallery figures (8, 4, 5, 2, 4, 5, 7); 41 We
 - No horizontal overflow at 390 px; enlarged view is a true modal dialog on desktop and
   mobile.
 
+## Case studies (US3, US4)
+
+Recorded on 2026-12-10, branch `002-direction-artistique`, not committed.
+
+| Check | Result |
+|---|---|
+| `npm run typecheck` | pass |
+| `npm test` | 11 files, 54 tests pass (new: `cisco-evidence.test.ts`, evidence-based content in `projects.test.ts`) |
+| `npm run build` | pass; no private path or `-masque` string in `build/` |
+| `npm run media:verify` | 41 WebP conform |
+| `npx playwright test --workers=2` (twice) | 84 / 84 pass each run (before the project list status test was added) |
+| Full run before commit, `--workers=2` | 85 / 85 pass |
+| Full run before commit, default parallelism | 84 / 85: only « the mobile menu opens and closes after navigation » fails, the known pre-existing flake |
+| `tests/e2e/projects.spec.ts` | 13 / 13 pass, including the list status check |
+| axe on the seven case studies and on the open enlarged view at 1440 px and 390 px | no violation |
+| Horizontal overflow, Cisco RIP, Diagnostic Linux and VigilFlow at 1440 px and 390 px | 0 px |
+| Cisco addressing table at 390 px | rows restacked as blocks, explicit table roles kept; source buttons ≥ 44 px high |
+
 ## Unchanged
 
 `app/features/network-scene/`, `ancien-portfolio/` and the four legacy PNGs in

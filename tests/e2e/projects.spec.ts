@@ -177,3 +177,15 @@ test("the static not-found document links back to working pages", async ({
     page.getByRole("link", { name: "Voir les projets" }),
   ).toHaveAttribute("href", "/projets");
 });
+
+test("project list shows the evidence-based statuses", async ({ page }) => {
+  await page.goto("/projets");
+  for (const title of [
+    "Script de surveillance réseau",
+    "Script de diagnostic Linux",
+    "Automatisation Bash et gestionnaire d’utilisateurs",
+  ]) {
+    const card = page.locator(".project-index__item").filter({ hasText: title });
+    await expect(card).toContainText("Démonstration réalisée");
+  }
+});

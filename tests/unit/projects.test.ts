@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getProjectBySlug, projects } from "../../app/data/projects";
+import { getProjectGallery } from "../../app/data/galleries";
 import { isSafeProjectSlug } from "../../app/data/types";
 
 describe("portfolio project content", () => {
@@ -82,5 +83,45 @@ describe("portfolio project content", () => {
         "/assets/images/projects/bash-user-manager-code.png",
       ],
     ]);
+  });
+});
+
+describe("evidence-based project content (spec 002)", () => {
+  it("marks the three Bash projects as completed demonstrations", () => {
+    for (const slug of ["network-monitor", "linux-diagnostic", "bash-user-manager"]) {
+      const project = getProjectBySlug(slug);
+      expect(project?.status).toBe("working-demo");
+      expect(project?.statusLabel).toBe("Démonstration réalisée");
+    }
+    expect(projects.filter((project) => project.status === "unverified")).toHaveLength(0);
+  });
+
+  it("no longer claims that captures are withheld", () => {
+    const text = JSON.stringify(projects);
+    expect(text).not.toMatch(/ne sont (donc )?pas (re)?publiées/);
+    expect(text).not.toMatch(/pas publiées ici/);
+  });
+
+  it("lists each project's gallery captures as its media ids", () => {
+    for (const project of projects) {
+      expect(project.mediaIds).toEqual(
+        getProjectGallery(project.slug)?.items.map((item) => item.id),
+      );
+    }
+  });
+
+  it("states the verified Cisco and VigilFlow limits", () => {
+    expect(getProjectBySlug("cisco-rip")?.limitations).toContain(
+      "La configuration de Router2 n'a pas été capturée.",
+    );
+    expect(getProjectBySlug("vigilflow")?.limitations.join(" ")).toMatch(
+      /« PC1 » est typé « Imprimante »/,
+    );
+  });
+
+  it("shows one list of limitations per project", () => {
+    for (const project of projects) {
+      expect(project.caseStudy.limitations).toEqual(project.limitations);
+    }
   });
 });

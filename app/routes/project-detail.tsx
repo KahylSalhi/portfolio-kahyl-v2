@@ -1,10 +1,13 @@
 import type { MetaFunction } from "react-router";
 import { Link, useLoaderData } from "react-router";
 import { PageLayout } from "../components/editorial/PageLayout";
-import { Reveal } from "../components/editorial/Reveal";
+import { VerifiedAddressingPlan } from "../components/editorial/VerifiedAddressingPlan";
 import { ProjectGallery } from "../components/gallery/ProjectGallery";
+import { useGalleryController } from "../components/gallery/useGalleryController";
+import { ciscoAddressingPlan } from "../data/cisco-rip-evidence";
 import { getProjectGallery } from "../data/galleries";
 import { getProjectBySlug, projects } from "../data/projects";
+import type { ProjectStatus } from "../data/types";
 
 export async function loader({ params }: { params: { slug?: string } }) {
   const project = getProjectBySlug(params.slug);
@@ -30,8 +33,17 @@ export const meta: MetaFunction = ({ params }) => {
   ];
 };
 
+const statusMarker: Record<ProjectStatus, string> = {
+  "working-demo": "filled",
+  prototype: "filled",
+  operational: "filled",
+  simulation: "outline",
+  unverified: "coral",
+};
+
 export default function ProjectDetail() {
   const { project, gallery } = useLoaderData<typeof loader>();
+  const controller = useGalleryController();
 
   if (!project) {
     return (
@@ -47,94 +59,160 @@ export default function ProjectDetail() {
     );
   }
 
-  const projectNumber = projects.findIndex((item) => item.slug === project.slug) + 1;
+  const position = projects.findIndex((item) => item.slug === project.slug);
+  const previous = projects[position - 1];
+  const next = projects[position + 1];
+  const evidence = gallery?.stages ?? [];
+  const showPlan = project.slug === "cisco-rip" && gallery;
 
   return (
     <PageLayout>
-      <main className="page-content project-detail" id="contenu">
-        <Link className="back-link" to="/projets">
+      <main className="page-content case-thread" id="contenu">
+        <Link className="case-thread__back" to="/projets">
           <span aria-hidden="true">←</span> Tous les projets
         </Link>
-        <header className="project-detail__header">
-          <div className="project-detail__hero-top mono">
-            <span>Étude de cas / {String(projectNumber).padStart(2, "0")}</span>
-            <span>{project.statusLabel}</span>
-          </div>
-          <span aria-hidden="true" className="project-detail__hero-number">
-            {String(projectNumber).padStart(2, "0")}
-          </span>
-          <h1>{project.title}</h1>
-          <p className="project-detail__summary">{project.summary}</p>
-          <div className="project-detail__meta">
-            <span className="mono">Technologies documentées</span>
-            <ul aria-label="Technologies" className="tag-list">
-              {project.technologies.map((technology) => (
-                <li key={technology}>{technology}</li>
-              ))}
-            </ul>
+
+        <header className="case-thread__header">
+          <span aria-hidden="true" className="case-thread__node case-thread__node--head" />
+          <p className="case-thread__path">/projets/{project.slug}</p>
+          <h1 className="case-thread__title">{project.title}</h1>
+          <div className="case-thread__intro">
+            <p className="case-thread__summary">{project.summary}</p>
+            <dl className="case-thread__facts">
+              <div>
+                <dt>Statut</dt>
+                <dd>
+                  <span
+                    aria-hidden="true"
+                    className={`case-thread__status case-thread__status--${statusMarker[project.status]}`}
+                  />
+                  {project.statusLabel}
+                </dd>
+              </div>
+              <div>
+                <dt>Outils</dt>
+                <dd>
+                  <ul aria-label="Technologies" className="case-thread__tools">
+                    {project.technologies.map((technology) => (
+                      <li key={technology}>{technology}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+              {evidence.length ? (
+                <div>
+                  <dt>Preuves disponibles</dt>
+                  <dd>
+                    <ul className="case-thread__evidence">
+                      {evidence.map(({ stage, label, items }) => (
+                        <li key={stage}>
+                          <span>{label}</span>
+                          <span>
+                            {items.length} {items.length > 1 ? "captures" : "capture"}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
           </div>
         </header>
 
-        {gallery ? <ProjectGallery gallery={gallery} key={gallery.slug} /> : null}
+        {gallery ? (
+          <ProjectGallery controller={controller} gallery={gallery} key={gallery.slug} />
+        ) : null}
 
-        <div className="case-study">
-          <Reveal>
-            <section aria-labelledby="case-context">
-              <p className="eyebrow">01 / Contexte</p>
-              <h2 id="case-context">{project.caseStudy.context}</h2>
-            </section>
-          </Reveal>
-          <Reveal>
-            <section aria-labelledby="case-work">
-              <p className="eyebrow">02 / Démarche documentée</p>
-              <h2 id="case-work">Démarche documentée</h2>
+        {showPlan ? (
+          <VerifiedAddressingPlan
+            items={gallery.items}
+            onShowSource={controller.open}
+            rows={ciscoAddressingPlan}
+          />
+        ) : null}
+
+        <div className="case-thread__sections">
+          <section aria-labelledby="case-context" className="case-thread__section">
+            <span aria-hidden="true" className="case-thread__node" />
+            <h2 id="case-context">Contexte</h2>
+            <div className="case-thread__body">
+              <p>{project.caseStudy.context}</p>
+              {project.caseStudy.objectives.length ? (
+                <>
+                  <h3>Objectifs</h3>
+                  <ul>
+                    {project.caseStudy.objectives.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+            </div>
+          </section>
+
+          <section aria-labelledby="case-work" className="case-thread__section">
+            <span aria-hidden="true" className="case-thread__node" />
+            <h2 id="case-work">Démarche</h2>
+            <div className="case-thread__body">
               <ul>
                 {project.caseStudy.workPerformed.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-            </section>
-          </Reveal>
-          <Reveal>
-            <section aria-labelledby="case-objectives">
-              <p className="eyebrow">03 / Intentions</p>
-              <h2 id="case-objectives">Intentions documentées</h2>
-              <ul>
-                {project.caseStudy.objectives.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-          </Reveal>
-          <Reveal>
-            <section aria-labelledby="case-results">
-              <p className="eyebrow">04 / Résultats documentés</p>
-              <h2 id="case-results">Résultats documentés</h2>
+            </div>
+          </section>
+
+          <section aria-labelledby="case-results" className="case-thread__section">
+            <span aria-hidden="true" className="case-thread__node" />
+            <h2 id="case-results">Résultat</h2>
+            <div className="case-thread__body">
+              {project.caseStudy.outcome ? <p>{project.caseStudy.outcome}</p> : null}
               <ul>
                 {project.results.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-            </section>
-          </Reveal>
-          <Reveal>
-            <section aria-labelledby="case-limitations">
-              <p className="eyebrow">05 / Limites et informations à confirmer</p>
-              <h2 id="case-limitations">
-                Limites et informations à confirmer
-              </h2>
+            </div>
+          </section>
+
+          <section
+            aria-labelledby="case-limitations"
+            className="case-thread__section case-thread__section--limits"
+          >
+            <span aria-hidden="true" className="case-thread__node case-thread__node--limits" />
+            <h2 id="case-limitations">Limites</h2>
+            <div className="case-thread__body">
               <ul>
                 {project.limitations.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-            </section>
-          </Reveal>
+            </div>
+          </section>
         </div>
 
-        <Link className="text-link" to="/projets">
-          Revenir aux sept projets <span aria-hidden="true">↗</span>
-        </Link>
+        <nav aria-label="Autres projets" className="case-thread__siblings">
+          {previous ? (
+            <Link rel="prev" to={`/projets/${previous.slug}`}>
+              <span>Projet précédent</span>
+              {previous.title}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <Link rel="next" to={`/projets/${next.slug}`}>
+              <span>Projet suivant</span>
+              {next.title}
+            </Link>
+          ) : (
+            <Link to="/projets">
+              <span>Fin du parcours</span>
+              Revenir aux sept projets
+            </Link>
+          )}
+        </nav>
       </main>
     </PageLayout>
   );

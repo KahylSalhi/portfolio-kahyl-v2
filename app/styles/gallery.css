@@ -1,34 +1,21 @@
 /*
- * Project galleries and enlarged view — direction A « Le Fil » (spec 002, US2).
- * Captures hang off a single electric-blue thread; each stage is a square node.
+ * Project galleries and enlarged view — direction A « Le Fil » (spec 002, US2 and US4).
+ * The gallery has no line of its own: it hangs off the page thread drawn by .case-thread
+ * (direction-a.css), which provides --thread-x and --case-indent. Each stage is a numbered
+ * node; each capture is patched onto the thread by a connector ending in a port.
  * Coral is not used here: it stays reserved for limitations.
  */
 
 .gallery {
-  --thread-x: 0.875rem;
-  --gallery-indent: clamp(3rem, 7vw, 6.5rem);
   position: relative;
-  max-width: calc(68rem + var(--gallery-indent));
-  margin: 0 0 clamp(4rem, 9vw, 8rem);
-  padding: 0.5rem 0 0 var(--gallery-indent);
-}
-
-.gallery::before {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--thread-x);
-  width: 1px;
-  background: var(--color-electric);
-  content: "";
+  max-width: 68rem;
+  margin-top: clamp(4rem, 8vw, 7rem);
 }
 
 .gallery__hint {
-  max-width: 38rem;
-  margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+  margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
   color: var(--color-muted);
-  font-size: 0.95rem;
-  line-height: 1.55;
+  font-size: 0.9rem;
 }
 
 .gallery__stage + .gallery__stage {
@@ -49,7 +36,7 @@
 .gallery__node {
   position: absolute;
   top: 0.15rem;
-  left: calc(var(--thread-x) - var(--gallery-indent) - 0.875rem);
+  left: calc(var(--thread-x) - var(--case-indent) - 0.875rem);
   display: grid;
   width: 1.75rem;
   height: 1.75rem;
@@ -78,8 +65,34 @@
 }
 
 .gallery__item {
+  position: relative;
   width: min(100%, var(--media-width, 100%));
   margin: 0;
+}
+
+/* Patch cable from the thread to the capture frame, ending in a port on the thread. */
+.gallery__item::before {
+  position: absolute;
+  top: 1.5rem;
+  left: calc(var(--thread-x) - var(--case-indent));
+  width: calc(var(--case-indent) - var(--thread-x));
+  height: 1px;
+  background: var(--color-electric);
+  content: "";
+}
+
+.gallery__port {
+  position: absolute;
+  top: calc(1.5rem - 0.25rem);
+  left: calc(var(--thread-x) - var(--case-indent) - 0.25rem);
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-electric);
+  transition: transform 160ms ease;
+}
+
+.gallery__item:has(.gallery__trigger:hover, .gallery__trigger:focus-visible) .gallery__port {
+  transform: scale(1.6);
 }
 
 .gallery__item + .gallery__item {
@@ -295,15 +308,10 @@ html:has(.lightbox[open]) {
 }
 
 @media (max-width: 760px) {
-  .gallery {
-    --thread-x: 0.6rem;
-    --gallery-indent: 2.25rem;
-  }
-
   .gallery__node {
     width: 1.4rem;
     height: 1.4rem;
-    left: calc(var(--thread-x) - var(--gallery-indent) - 0.7rem);
+    left: calc(var(--thread-x) - var(--case-indent) - 0.7rem);
     font-size: 0.68rem;
   }
 
@@ -329,6 +337,7 @@ html:has(.lightbox[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gallery__port,
   .gallery__trigger,
   .lightbox__button {
     transition: none;

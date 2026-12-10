@@ -1,49 +1,44 @@
 import type { CSSProperties, KeyboardEvent, MouseEvent } from "react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { ProjectGallery as ProjectGalleryData } from "../../data/galleries";
 import { fullSrc, srcSetFor } from "../../data/galleries";
-import { GalleryLightbox } from "./GalleryLightbox";
 import { CaptionText } from "./CaptionText";
+import { GalleryLightbox } from "./GalleryLightbox";
+import type { GalleryController } from "./useGalleryController";
 
 /** Column width used to pick a variant: the gallery never shows a capture wider than 68rem. */
 const SIZES = "(min-width: 80rem) 68rem, calc(100vw - 5rem)";
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
-export function ProjectGallery({ gallery }: { gallery: ProjectGalleryData }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const triggers = useRef<(HTMLAnchorElement | null)[]>([]);
+interface ProjectGalleryProps {
+  gallery: ProjectGalleryData;
+  controller: GalleryController;
+}
+
+/**
+ * The project's evidence, stage by stage. Each capture is « patched » onto the page thread
+ * by a short connector ending in a port that carries its number.
+ */
+export function ProjectGallery({ gallery, controller }: ProjectGalleryProps) {
   const total = gallery.items.length;
   // Marks the gallery as interactive once hydrated; before that, triggers are plain links.
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
 
-  const open = (index: number) => setOpenIndex(index);
-
   const onTriggerClick = (index: number) => (event: MouseEvent<HTMLAnchorElement>) => {
     // Let modified clicks open the image in a new tab, as a plain link would.
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    open(index);
+    controller.open(index, event.currentTarget);
   };
 
   const onTriggerKeyDown = (index: number) => (event: KeyboardEvent<HTMLAnchorElement>) => {
     if (event.key === " ") {
       event.preventDefault();
-      open(index);
+      controller.open(index, event.currentTarget);
     }
   };
-
-  const onClose = useCallback(() => {
-    setOpenIndex((current) => {
-      if (current !== null) {
-        const trigger = triggers.current[current];
-        // Return focus to the capture that is now current in the enlarged view.
-        requestAnimationFrame(() => trigger?.focus({ preventScroll: false }));
-      }
-      return null;
-    });
-  }, []);
 
   return (
     <div
@@ -52,10 +47,7 @@ export function ProjectGallery({ gallery }: { gallery: ProjectGalleryData }) {
       data-interactive={ready ? "true" : undefined}
       role="region"
     >
-      <p className="gallery__hint">
-        {total} {total > 1 ? "captures" : "capture"}, classées de la présentation aux
-        résultats. Sélectionnez une capture pour l’agrandir.
-      </p>
+      <p className="gallery__hint">Sélectionnez une capture pour l’agrandir.</p>
       {gallery.stages.map((group, stageNumber) => (
         <section
           aria-labelledby={`gallery-stage-${group.stage}`}
@@ -79,6 +71,7 @@ export function ProjectGallery({ gallery }: { gallery: ProjectGalleryData }) {
               key={item.id}
               style={{ "--media-width": `${item.media.width}px` } as CSSProperties}
             >
+              <span aria-hidden="true" className="gallery__port" />
               <a
                 aria-haspopup="dialog"
                 aria-label={`Agrandir : ${item.alt}`}
@@ -87,9 +80,7 @@ export function ProjectGallery({ gallery }: { gallery: ProjectGalleryData }) {
                 href={fullSrc(item.media)}
                 onClick={onTriggerClick(item.index)}
                 onKeyDown={onTriggerKeyDown(item.index)}
-                ref={(element) => {
-                  triggers.current[item.index] = element;
-                }}
+                ref={controller.registerTrigger(item.index)}
               >
                 <img
                   alt={item.alt}
@@ -115,10 +106,10 @@ export function ProjectGallery({ gallery }: { gallery: ProjectGalleryData }) {
         </section>
       ))}
       <GalleryLightbox
-        index={openIndex}
+        index={controller.openIndex}
         items={gallery.items}
-        onClose={onClose}
-        onNavigate={setOpenIndex}
+        onClose={controller.close}
+        onNavigate={controller.navigate}
       />
     </div>
   );
