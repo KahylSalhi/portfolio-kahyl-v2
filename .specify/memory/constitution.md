@@ -1,5 +1,20 @@
 <!--
 Sync Impact Report
+Version change: 1.0.0 -> 1.1.0 (MINOR: materially expands the palette requirement)
+Modified principles:
+- II. Distinctive Editorial Art Direction: adds a restrained coral accent #FF7049 with a
+  defined graphic role (limitations, items to confirm, rare emphasis), forbids its use as
+  systematic decoration.
+Added sections: None
+Removed sections: None
+Templates requiring updates: none (plan, spec and tasks templates reference principles
+generically).
+Follow-up TODOs:
+- Confirm the original ratification date; it is not established by the available project
+  records.
+Approved by the portfolio owner on 2026-12-10 (spec 002, task T001).
+
+Previous report (1.0.0)
 Version change: not established (unfilled scaffold) -> 1.0.0
 Modified principles:
 - Scaffold principle 1 -> I. Verifiable Content and Privacy
@@ -33,7 +48,11 @@ NOT be published without explicit approval.
 
 The visual identity MUST follow the Hybrid Minimal 3D direction: an editorial, asymmetric
 composition with generous space, oversized typography, and a restrained palette of ivory
-`#F5F3EE`, charcoal `#181818`, and sparingly used electric blue `#315BFF`. Space Grotesk,
+`#F5F3EE`, charcoal `#181818`, and sparingly used electric blue `#315BFF`. A coral accent
+`#FF7049` MAY be used only with a defined graphic role: marking limitations, information
+still to confirm, and rare, deliberate emphasis. Coral MUST NOT be used as systematic
+decoration, as a background fill for large areas, or as a second brand color competing with
+electric blue, and text set in coral MUST meet the contrast requirements. Space Grotesk,
 Inter, and IBM Plex Mono are the designated typefaces. The design MUST avoid generic card
 layouts, excessive gradients, and pervasive glassmorphism. Three-dimensional elements MUST
 support the portfolio's network-infrastructure theme rather than act as decoration alone.
@@ -104,4 +123,4 @@ content accuracy and privacy, design and accessibility constraints, technical re
 and compliance with the approved specification. Any exception MUST be documented and
 approved before the affected work proceeds.
 
-**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): confirm original adoption date | **Last Amended**: 2026-11-04
+**Version**: 1.1.0 | **Ratified**: TODO(RATIFICATION_DATE): confirm original adoption date | **Last Amended**: 2026-12-10
