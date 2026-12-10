@@ -26,3 +26,7 @@
 *.swp
 .DS_Store
 Thumbs.db
+
+# Local media review work: validation export, gallery and unpublished masked copies.
+/document-valider/
+/docs/galerie-validation/
