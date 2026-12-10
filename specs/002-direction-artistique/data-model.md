@@ -68,22 +68,24 @@ Validation rules:
 { "version": 1, "generatedAt": ISO date,
   "media": { [PublicMediaId]: {
       "width": number, "height": number,           // of the full variant
-      "variants": [ { "width": number, "height": number, "src": "/assets/images/projects/<slug>/<id>-<width>.webp", "bytes": number } ],
-      "mode": "lossless" | "lossy"
+      "variants": [ { "width": number, "height": number, "src": "/assets/images/projects/<slug>/<id>-<width>.webp", "bytes": number,
+                      "mode": "lossless" | "lossy" } ]
   } } }
 ```
 
 Rules: `variants` sorted by width; the largest width ≤ 1600 and ≤ the source width; a
-960 px variant exists only if the source is wider than 1200 px; every `src` exists under
-`public/`.
+960 px variant exists only if the source is wider than 1200 px and the 960 px file is at
+least 25 % smaller than the full variant; every `src` exists under `public/`; masked
+captures are always `lossless`.
 
 ### MediaAudit — `scripts/media/media-audit.json` (generated)
 
 ```text
 { "version": 1, "generatedAt": ISO date, "exportDate": ISO date,
   "excluded": string[],                             // names refused by rule
+  "totals": { "captures": number, "files": number, "sourceBytes": number, "publishedBytes": number },
   "files": [ { "id": PublicMediaId, "source": string, "masked": boolean,
-               "src": string, "width": number, "height": number, "bytes": number,
+               "src": string, "width": number, "height": number, "bytes": number, "mode": string,
                "sha256": hex, "riffChunks": string[],
                "checks": { "metadataFree": true, "masksUniform": true | null, "noUpscale": true } } ] }
 ```

@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "slug": "password-checker",
+      "previewId": "mdp-analyse-code",
+      "items": [
+        {
+          "id": "mdp-interface",
+          "source": "projet-mdp-interface.png",
+          "stage": "presentation",
+          "caption": "Écran de départ : un champ de saisie masquée attend le mot de passe à analyser. L'invite de terminal affichée fait partie du décor de l'interface.",
+          "alt": "Interface du testeur de mot de passe avant toute saisie.",
+          "masked": false
+        },
+        {
+          "id": "mdp-analyse-code",
+          "source": "projet-mdp-code.png",
+          "stage": "code",
+          "caption": "`analyser(mdp)` vérifie cinq critères par expressions régulières — au moins 12 caractères, une majuscule, une minuscule, un chiffre, un caractère spécial —, compte ceux qui sont remplis, puis appelle `afficher()`.",
+          "alt": "Code JavaScript de la fonction analyser et de ses cinq critères.",
+          "masked": false
+        },
+        {
+          "id": "mdp-afficher-code",
+          "source": "projet-mdp-code1.png",
+          "stage": "code",
+          "caption": "`afficher()` associe le score à l'un des cinq niveaux, de « Très faible » à « Très fort », et à une couleur.",
+          "alt": "Code JavaScript de la fonction afficher avec les niveaux et les couleurs.",
+          "masked": false
+        },
+        {
+          "id": "mdp-critere-code",
+          "source": "projet-mdp-code2.png",
+          "stage": "code",
+          "caption": "`critere()` produit la ligne de chaque critère : ✓ en vert s'il est rempli, ✗ en rouge sinon.",
+          "alt": "Code JavaScript de la fonction critere.",
+          "masked": false
+        },
+        {
+          "id": "mdp-resultat-tres-faible",
+          "source": "projet-mdp-tresfaible.png",
+          "stage": "execution",
+          "caption": "Résultat « Très faible (1/5) » : seul le critère de la minuscule est rempli.",
+          "alt": "Résultat très faible, un critère rempli sur cinq.",
+          "masked": false
+        },
+        {
+          "id": "mdp-resultat-faible",
+          "source": "projet-mdp-faible.png",
+          "stage": "execution",
+          "caption": "Résultat « Faible (2/5) » : majuscule et minuscule présentes, les trois autres critères manquent.",
+          "alt": "Résultat faible, deux critères remplis sur cinq.",
+          "masked": false
+        },
+        {
+          "id": "mdp-resultat-fort",
+          "source": "projet-mdp-fort.png",
+          "stage": "execution",
+          "caption": "Résultat « Fort (4/5) » : tous les critères sont remplis sauf la longueur de 12 caractères.",
+          "alt": "Résultat fort, quatre critères remplis sur cinq.",
+          "masked": false
+        },
+        {
+          "id": "mdp-resultat-tres-fort",
+          "source": "projet-mdp-tresfort.png",
+          "stage": "execution",
+          "caption": "Résultat « Très fort (5/5) » : les cinq critères sont remplis.",
+          "alt": "Résultat très fort, cinq critères remplis sur cinq.",
+          "masked": false
+        }
+      ]
+    },
+    {
+      "slug": "cisco-rip",
+      "previewId": "cisco-topologie",
+      "items": [
+        {
+          "id": "cisco-topologie",
+          "source": "topologie-cisco.png",
+          "stage": "presentation",
+          "caption": "Topologie Packet Tracer : trois routeurs Cisco 2911 (Router0, Router3, Router2) reliés par des liaisons série, et un PC sur le réseau local de chaque routeur.",
+          "alt": "Topologie Packet Tracer à trois routeurs Cisco 2911 et trois PC.",
+          "masked": false
+        },
+        {
+          "id": "cisco-router0-config",
+          "source": "config-rip.png",
+          "stage": "code",
+          "caption": "Router0 : G0/0 en 192.168.1.1/24, S0/3/0 en 10.0.0.1/24 avec clock rate 64000, puis RIP version 2 sur 192.168.1.0 et 10.0.0.0 avec `no auto-summary`. La commande mal saisie « no shurdown » est refusée par IOS, puis corrigée.",
+          "alt": "Configuration de Router0 dans la CLI IOS de Packet Tracer.",
+          "masked": false
+        },
+        {
+          "id": "cisco-router3-config",
+          "source": "config-rip3.png",
+          "stage": "code",
+          "caption": "Router3 : S0/3/0 en 10.0.0.2/24, S0/3/1 en 10.0.1.1/24 avec clock rate 64000, G0/0 en 192.168.3.1/24, puis RIP version 2 sur les trois réseaux avec `no auto-summary`.",
+          "alt": "Configuration de Router3 dans la CLI IOS de Packet Tracer.",
+          "masked": false
+        },
+        {
+          "id": "cisco-ping-pc1",
+          "source": "ping-cisco.png",
+          "stage": "execution",
+          "caption": "Depuis PC1, ping vers 192.168.2.10 (TTL 125) puis 192.168.3.10 (TTL 126) : pour chaque test, la première requête expire et les trois suivantes reçoivent une réponse.",
+          "alt": "Invite de commande de PC1 dans Packet Tracer avec deux tests ping réussis.",
+          "masked": false
+        }
+      ]
+    },
+    {
+      "slug": "system-network-diagnostic",
+      "previewId": "assistant-interface",
+      "items": [
+        {
+          "id": "assistant-interface",
+          "source": "assistant-accueil.png",
+          "stage": "presentation",
+          "caption": "Version actuelle : un champ décrit le problème, « Analyser » lance la recherche de pistes et « Effacer » réinitialise. L'invite de terminal affichée fait partie du décor.",
+          "alt": "Interface de l'assistant de diagnostic, version terminal.",
+          "masked": false
+        },
+        {
+          "id": "assistant-analyser-code",
+          "source": "projet-ia-function-JS.jpg",
+          "stage": "code",
+          "caption": "Premier prototype : début de `analyser()`, qui lit la question en minuscules et affiche un message si le champ est vide.",
+          "alt": "Code JavaScript du début de la fonction analyser du premier prototype.",
+          "masked": false
+        },
+        {
+          "id": "assistant-regle-ping-code",
+          "source": "projet-ia-ping-JS.jpg",
+          "stage": "code",
+          "caption": "Premier prototype : si la question contient « ping », l'assistant propose `ping 8.8.8.8`, `ip addr` et `ip route`, avec une piste sur l'adressage.",
+          "alt": "Code JavaScript de la règle ping du premier prototype.",
+          "masked": false
+        },
+        {
+          "id": "assistant-regle-dns-code",
+          "source": "projet-ia-dns-JS.jpg",
+          "stage": "code",
+          "caption": "Premier prototype : la règle DNS propose `nslookup google.com`, `ping google.com` et `ping 8.8.8.8` pour distinguer un problème de résolution de nom.",
+          "alt": "Code JavaScript de la règle DNS du premier prototype.",
+          "masked": false
+        },
+        {
+          "id": "assistant-resultat",
+          "source": "assistant-resultat.png",
+          "stage": "execution",
+          "caption": "Version actuelle, problème de connectivité : catégorie « Réseau », cinq commandes commentées et quatre pistes de diagnostic dans l'ordre.",
+          "alt": "Résultat d'un diagnostic de connectivité réseau avec commandes et pistes.",
+          "masked": false
+        }
+      ]
+    },
+    {
+      "slug": "network-monitor",
+      "previewId": "surveillance-code",
+      "items": [
+        {
+          "id": "surveillance-code",
+          "source": "projet-surveillance-code.png",
+          "stage": "code",
+          "caption": "`surveillance.sh` parcourt quatre cibles, envoie un ping par cible (`ping -c 1`) et affiche ACTIVE en vert ou INJOIGNABLE en rouge selon le code de retour.",
+          "alt": "Script Bash surveillance.sh ouvert dans nano.",
+          "masked": false
+        },
+        {
+          "id": "surveillance-execution",
+          "source": "projet-surveillance-resultat.png",
+          "stage": "execution",
+          "caption": "Exécution : 8.8.8.8, 1.1.1.1 et google.com répondent ; 192.168.1.1 est injoignable depuis cet environnement. Nom de la machine masqué.",
+          "alt": "Exécution du script de surveillance réseau dans un terminal.",
+          "masked": true
+        }
+      ]
+    },
+    {
+      "slug": "linux-diagnostic",
+      "previewId": "diagnostic-code",
+      "items": [
+        {
+          "id": "diagnostic-code",
+          "source": "projet-linux-Diag-code.png",
+          "stage": "code",
+          "caption": "`diagnostic.sh` enchaîne `hostname`, `ip a | grep inet`, `ping -c 2 8.8.8.8`, `df -h`, `free -h` et `ps aux | head -n 5`, chaque bloc précédé d'un titre.",
+          "alt": "Script Bash de diagnostic système ouvert dans nano.",
+          "masked": false
+        },
+        {
+          "id": "diagnostic-execution-reseau",
+          "source": "projet-linux-test.png",
+          "stage": "execution",
+          "caption": "Début de l'exécution : nom de la machine et adresses des interfaces, puis deux réponses sur deux au ping de 8.8.8.8. Nom de la machine et adresses propres à la machine masqués.",
+          "alt": "Exécution du diagnostic : interfaces réseau et test ping.",
+          "masked": true
+        },
+        {
+          "id": "diagnostic-execution-disque-ram",
+          "source": "projet-linux-test1.png",
+          "stage": "execution",
+          "caption": "Utilisation du disque et de la mémoire ; les points de montage montrent une exécution sous WSL2.",
+          "alt": "Résultats de df -h et free -h sous WSL2.",
+          "masked": false
+        },
+        {
+          "id": "diagnostic-execution-processus",
+          "source": "projet-linux-test2.png",
+          "stage": "execution",
+          "caption": "En-tête et premiers processus de `ps aux`, puis fin du diagnostic. Nom de la machine masqué.",
+          "alt": "Liste des premiers processus et fin du diagnostic.",
+          "masked": true
+        }
+      ]
+    },
+    {
+      "slug": "vigilflow",
+      "previewId": "vigilflow-graphique",
+      "items": [
+        {
+          "id": "vigilflow-connexion",
+          "source": "vigilflow-login.png",
+          "stage": "presentation",
+          "caption": "Écran de connexion du prototype, vide ; la connexion est locale et sans authentification serveur.",
+          "alt": "Écran de connexion de VigilFlow.",
+          "masked": false
+        },
+        {
+          "id": "vigilflow-tableau-de-bord",
+          "source": "vigilflow-dashboard.png",
+          "stage": "presentation",
+          "caption": "Tableau de bord : 5 machines surveillées, 4 en ligne, 1 hors ligne, 0 alerte critique, et formulaire d'ajout. Adresse e-mail masquée.",
+          "alt": "Tableau de bord VigilFlow avec ses quatre compteurs.",
+          "masked": true
+        },
+        {
+          "id": "vigilflow-ajout-machine",
+          "source": "vigilflow-ajout-machine.png",
+          "stage": "execution",
+          "caption": "Ajout d'une machine : saisie d'un switch « Switch-1 » avec une adresse IP simulée. Adresse e-mail masquée.",
+          "alt": "Formulaire d'ajout d'une machine rempli dans VigilFlow.",
+          "masked": true
+        },
+        {
+          "id": "vigilflow-graphique",
+          "source": "vigilflow-graphique.png",
+          "stage": "execution",
+          "caption": "Graphique « État de l'infrastructure » (en ligne, hors ligne, avertissement) et notification « switch 1 présente une anomalie ».",
+          "alt": "Graphique circulaire de l'état de l'infrastructure dans VigilFlow.",
+          "masked": false
+        },
+        {
+          "id": "vigilflow-equipements",
+          "source": "vigilflow-tableau.png",
+          "stage": "execution",
+          "caption": "Équipements simulés avec adresse IP, type, date du dernier test et statut, et incidents récents. Dans ces données de démonstration, l'équipement « PC1 » est typé « Imprimante ».",
+          "alt": "Liste des équipements simulés et incidents récents dans VigilFlow.",
+          "masked": false
+        }
+      ]
+    },
+    {
+      "slug": "bash-user-manager",
+      "previewId": "bash-creation-code",
+      "items": [
+        {
+          "id": "bash-creation-code",
+          "source": "bash-script.png",
+          "stage": "code",
+          "caption": "Début de `gestion-users.sh` : couleurs ANSI, fonction `pause()` et `creer_utilisateur()`, qui vérifie l'existence du compte avec `id` avant `sudo useradd -m`.",
+          "alt": "Script Bash : variables de couleur et fonction de création.",
+          "masked": false
+        },
+        {
+          "id": "bash-suppression-liste-code",
+          "source": "bash-script2.png",
+          "stage": "code",
+          "caption": "`supprimer_utilisateur()` vérifie l'existence du compte puis exécute `sudo userdel -r` ; `lister_utilisateurs()` affiche les comptes d'UID ≥ 1000 lus dans `/etc/passwd`.",
+          "alt": "Script Bash : fonctions de suppression et de liste.",
+          "masked": false
+        },
+        {
+          "id": "bash-menu-code",
+          "source": "bash-script3.png",
+          "stage": "code",
+          "caption": "Boucle principale : menu à quatre choix lu avec `read` et traité par `case`, avec un message pour un choix invalide.",
+          "alt": "Script Bash : boucle while et menu case.",
+          "masked": false
+        },
+        {
+          "id": "bash-creation-execution",
+          "source": "linux-crea.png",
+          "stage": "execution",
+          "caption": "Création d'un compte de test réussie, puis refus d'un compte déjà existant. Nom du compte de test et nom de la machine masqués.",
+          "alt": "Exécution du menu : création d'un compte puis refus d'un doublon.",
+          "masked": true
+        },
+        {
+          "id": "bash-suppression-execution",
+          "source": "linux-sup.png",
+          "stage": "execution",
+          "caption": "Suppression réussie, puis erreur pour le même compte qui n'existe plus. Nom du compte de test masqué.",
+          "alt": "Exécution du menu : suppression d'un compte puis erreur.",
+          "masked": true
+        },
+        {
+          "id": "bash-liste-execution",
+          "source": "linux-liste.png",
+          "stage": "execution",
+          "caption": "Liste des comptes d'UID ≥ 1000 : le compte système `nobody` apparaît aussi. Noms des comptes de test masqués.",
+          "alt": "Exécution du menu : liste des comptes.",
+          "masked": true
+        },
+        {
+          "id": "bash-sortie-execution",
+          "source": "linux-quit.png",
+          "stage": "execution",
+          "caption": "Sortie du menu : message « Au revoir ! » et retour au terminal. Nom de la machine masqué.",
+          "alt": "Sortie du menu du gestionnaire d'utilisateurs.",
+          "masked": true
+        }
+      ]
+    }
+  ]
+}

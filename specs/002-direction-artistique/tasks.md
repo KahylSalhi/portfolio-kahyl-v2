@@ -26,9 +26,9 @@ description: "Task list for feature 002 — final art direction and project evid
 
 **Purpose**: Governance and tooling the feature relies on
 
-- [ ] T001 ⚠ Amend `.specify/memory/constitution.md` to version 1.1.0: principle II allows a restrained coral accent `#FF7049` reserved for limitations, items to confirm and rare emphasis; update the Sync Impact Report and Last Amended date (research R9)
-- [ ] T002 ⚠ Add `sharp` as a devDependency in `package.json` and `package-lock.json` (research R1); if refused, record the decision in `specs/002-direction-artistique/research.md` and use the Chromium fallback in T012–T015
-- [ ] T003 Add npm scripts `media:build` (`node scripts/media/build-project-media.mjs`) and `media:verify` (`node scripts/media/verify-project-media.mjs`) in `package.json`; confirm `build`, `dev` and `test` do not call `media:build`
+- [x] T001 ⚠ Amend `.specify/memory/constitution.md` to version 1.1.0: principle II allows a restrained coral accent `#FF7049` reserved for limitations, items to confirm and rare emphasis; update the Sync Impact Report and Last Amended date (research R9)
+- [x] T002 ⚠ Add `sharp` as a devDependency in `package.json` and `package-lock.json` (research R1); if refused, record the decision in `specs/002-direction-artistique/research.md` and use the Chromium fallback in T012–T015
+- [x] T003 Add npm scripts `media:build` (`node scripts/media/build-project-media.mjs`) and `media:verify` (`node scripts/media/verify-project-media.mjs`) in `package.json`; confirm `build`, `dev` and `test` do not call `media:build`
 
 ---
 
@@ -38,11 +38,11 @@ description: "Task list for feature 002 — final art direction and project evid
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 [P] Add `GalleryStage` (`"presentation" | "code" | "execution"`), `GalleryEntry`, `GallerySelection`, `PublishedMedia`, `PublishedMediaVariant` and `MediaAuditRecord` types in `app/data/types.ts` exactly as in `data-model.md` (`id` matches `^[a-z0-9]+(-[a-z0-9]+)*$`; `caption` max 320 characters; `alt` max 160 characters)
-- [ ] T005 [P] Create `scripts/media/excluded-captures.mjs` exporting the permanently excluded names: `projet-ia-interface.jpg`, `projet-ia-dns.jpg`, `projet-ia-ping.jpg`, `projet-ia-permission.jpg`, `vigilflow-login2.png`, `reseau-1.png`, `reseau-2.png`, `config-rip2.png`, `pp.jpeg`, `photo-profil.jpeg`, `bash-1.jpeg`
-- [ ] T006 [P] Create `scripts/media/webp-inspect.mjs`: RIFF/WebP chunk lister, allowed-chunk check (`VP8 `, `VP8L`, `VP8X`, `ALPH`), SHA-256 helper; no dependency beyond Node
-- [ ] T007 Create `app/data/project-galleries.json` with the 35 entries, stages, captions, alts, `masked` flags and `previewId`s copied verbatim from `contracts/gallery-content.md` §1
-- [ ] T008 Create `app/data/galleries.ts`: `getProjectGallery(slug)` returning non-empty stages in order with entries joined to `app/data/generated/project-media.json`, `getPreviewMedia(slug)`, and `getStageCounts(slug)`; fail loudly in development if an entry has no generated media
+- [x] T004 [P] Add `GalleryStage` (`"presentation" | "code" | "execution"`), `GalleryEntry`, `GallerySelection`, `PublishedMedia`, `PublishedMediaVariant` and `MediaAuditRecord` types in `app/data/types.ts` exactly as in `data-model.md` (`id` matches `^[a-z0-9]+(-[a-z0-9]+)*$`; `caption` max 320 characters; `alt` max 160 characters)
+- [x] T005 [P] Create `scripts/media/excluded-captures.mjs` exporting the permanently excluded names: `projet-ia-interface.jpg`, `projet-ia-dns.jpg`, `projet-ia-ping.jpg`, `projet-ia-permission.jpg`, `vigilflow-login2.png`, `reseau-1.png`, `reseau-2.png`, `config-rip2.png`, `pp.jpeg`, `photo-profil.jpeg`, `bash-1.jpeg`
+- [x] T006 [P] Create `scripts/media/webp-inspect.mjs`: RIFF/WebP chunk lister, allowed-chunk check (`VP8 `, `VP8L`, `VP8X`, `ALPH`), SHA-256 helper; no dependency beyond Node
+- [x] T007 Create `app/data/project-galleries.json` with the 35 entries, stages, captions, alts, `masked` flags and `previewId`s copied verbatim from `contracts/gallery-content.md` §1
+- [x] T008 Create `app/data/galleries.ts`: `getProjectGallery(slug)` returning non-empty stages in order with entries joined to `app/data/generated/project-media.json`, `getPreviewMedia(slug)`, and `getStageCounts(slug)`; fail loudly in development if an entry has no generated media
 
 **Checkpoint**: Selection and helpers ready — US1 can generate media; US3 can start in parallel
 
@@ -56,20 +56,20 @@ description: "Task list for feature 002 — final art direction and project evid
 
 ### Tests for User Story 1 (write first, they must fail)
 
-- [ ] T009 [P] [US1] `tests/unit/project-galleries.test.ts`: 35 entries; counts per project 8, 4, 5, 2, 4, 5, 7; stages ordered presentation → code → execution; unique ids matching the regex; caption ≤ 320 and alt ≤ 160 characters; every `previewId` belongs to its project; no `source` or `id` from the excluded list; `config-rip2.png` absent
-- [ ] T010 [P] [US1] `tests/unit/project-media.test.ts`: every variant listed in `app/data/generated/project-media.json` exists under `public/`, is listed in `scripts/media/media-audit.json` with the same dimensions and SHA-256, contains only allowed RIFF chunks, is no wider than 1600 px; every file under `public/assets/images/projects/<slug>/` is in the audit; every masked entry has `checks.masksUniform: true`
-- [ ] T011 [P] [US1] `tests/unit/privacy-boundaries.test.ts`: no text file under `app/`, `public/` or `scripts/media/*.json` contains `document-valider`, `galerie-validation`, `ancien-portfolio` or `-masque`; `.gitignore` and `.vercelignore` list `document-valider`, `docs/galerie-validation` and `ancien-portfolio`
+- [x] T009 [P] [US1] `tests/unit/project-galleries.test.ts`: 35 entries; counts per project 8, 4, 5, 2, 4, 5, 7; stages ordered presentation → code → execution; unique ids matching the regex; caption ≤ 320 and alt ≤ 160 characters; every `previewId` belongs to its project; no `source` or `id` from the excluded list; `config-rip2.png` absent
+- [x] T010 [P] [US1] `tests/unit/project-media.test.ts`: every variant listed in `app/data/generated/project-media.json` exists under `public/`, is listed in `scripts/media/media-audit.json` with the same dimensions and SHA-256, contains only allowed RIFF chunks, is no wider than 1600 px; every file under `public/assets/images/projects/<slug>/` is in the audit; every masked entry has `checks.masksUniform: true`
+- [x] T011 [P] [US1] `tests/unit/privacy-boundaries.test.ts`: no text file under `app/`, `public/` or `scripts/media/*.json` contains `document-valider`, `galerie-validation`, `ancien-portfolio` or `-masque`; `.gitignore` and `.vercelignore` list `document-valider`, `docs/galerie-validation` and `ancien-portfolio`
 
 ### Implementation for User Story 1
 
-- [ ] T012 [US1] `scripts/media/build-project-media.mjs` — arguments per `contracts/media-pipeline.md` (`--export` required, exit code 2 when missing); load and validate the export shape (E01); validate the selection against the export and the excluded list (E02, E03, E05, E09)
-- [ ] T013 [US1] Same file — resolve sources: masked entries only from `--masked-dir` with `ok: true` in `verification.json`, refuse any resolved path under `ancien-portfolio/` for them (E04); pixel-identical source and duplicate id guard (E08)
-- [ ] T014 [US1] Same file — encode variants: `full` at source width capped at 1600 px, `medium` at 960 px only when the source is wider than 1200 px, never wider than the source (E10); lossless vs lossy (quality 86, effort 6) rule keeping lossless unless lossy is ≥ 25 % smaller; sRGB, no metadata
-- [ ] T015 [US1] Same file — per-variant checks: mask areas from `--masks` scaled and shrunk by 2 px must be uniform within 6 per channel (E06); RIFF chunk whitelist (E07); write everything to a temporary folder, then swap into `public/assets/images/projects/<slug>/` for the seven slugs only, and write `app/data/generated/project-media.json` and `scripts/media/media-audit.json`; on any failure write nothing (exit 1); never touch the four PNGs at the root of `public/assets/images/projects/`
-- [ ] T016 [US1] `scripts/media/verify-project-media.mjs` implementing every `media:verify` rule of `contracts/media-pipeline.md` using `scripts/media/webp-inspect.mjs` and `scripts/media/excluded-captures.mjs`
-- [ ] T017 [US1] Run `npm run media:build -- --export document-valider/inventaire-valide-2026-12-10.json`; review the 35 outputs in a contact sheet generated in the session scratchpad; check `git status` lists only `public/assets/images/projects/<slug>/`, `app/data/generated/project-media.json` and `scripts/media/media-audit.json`; run T009–T011 (they must pass)
-- [ ] T018 [US1] Run the three negative checks of `quickstart.md` §1 on copies stored outside the repository; record commands and outcomes in `specs/002-direction-artistique/verification.md`
-- [ ] T019 [US1] Clean-clone build check of `quickstart.md` §3 (clone into a sibling folder, `npm ci`, `npm run typecheck`, `npm run build`, search `build/` for forbidden strings); record results in `specs/002-direction-artistique/verification.md`; keep the clone until the owner approves its removal
+- [x] T012 [US1] `scripts/media/build-project-media.mjs` — arguments per `contracts/media-pipeline.md` (`--export` required, exit code 2 when missing); load and validate the export shape (E01); validate the selection against the export and the excluded list (E02, E03, E05, E09)
+- [x] T013 [US1] Same file — resolve sources: masked entries only from `--masked-dir` with `ok: true` in `verification.json`, refuse any resolved path under `ancien-portfolio/` for them (E04); pixel-identical source and duplicate id guard (E08)
+- [x] T014 [US1] Same file — encode variants: `full` at source width capped at 1600 px, `medium` at 960 px only when the source is wider than 1200 px, never wider than the source (E10); lossless vs lossy (quality 86, effort 6) rule keeping lossless unless lossy is ≥ 25 % smaller; sRGB, no metadata
+- [x] T015 [US1] Same file — per-variant checks: mask areas from `--masks` scaled and shrunk by 2 px must be uniform within 6 per channel (E06); RIFF chunk whitelist (E07); write everything to a temporary folder, then swap into `public/assets/images/projects/<slug>/` for the seven slugs only, and write `app/data/generated/project-media.json` and `scripts/media/media-audit.json`; on any failure write nothing (exit 1); never touch the four PNGs at the root of `public/assets/images/projects/`
+- [x] T016 [US1] `scripts/media/verify-project-media.mjs` implementing every `media:verify` rule of `contracts/media-pipeline.md` using `scripts/media/webp-inspect.mjs` and `scripts/media/excluded-captures.mjs`
+- [x] T017 [US1] Run `npm run media:build -- --export document-valider/inventaire-valide-2026-12-10.json`; review the 35 outputs in a contact sheet generated in the session scratchpad; check `git status` lists only `public/assets/images/projects/<slug>/`, `app/data/generated/project-media.json` and `scripts/media/media-audit.json`; run T009–T011 (they must pass)
+- [x] T018 [US1] Run the three negative checks of `quickstart.md` §1 on copies stored outside the repository; record commands and outcomes in `specs/002-direction-artistique/verification.md`
+- [x] T019 [US1] Clean-clone build check of `quickstart.md` §3 (clone into a sibling folder, `npm ci`, `npm run typecheck`, `npm run build`, search `build/` for forbidden strings); record results in `specs/002-direction-artistique/verification.md`; keep the clone until the owner approves its removal
 
 **Checkpoint**: Authorized media exist, are verified and versionable; nothing private is tracked
 
@@ -83,17 +83,17 @@ description: "Task list for feature 002 — final art direction and project evid
 
 ### Tests for User Story 2 (write first, they must fail)
 
-- [ ] T020 [P] [US2] `tests/unit/gallery-navigation.test.ts` for pure helpers: index clamping without wrap, swipe threshold 50 px, ignored swipe when zoomed, neighbor indexes to preload
-- [ ] T021 [P] [US2] `tests/e2e/project-gallery.spec.ts`: for each slug, stage headings and capture order match `app/data/project-galleries.json`; open by click, Enter and Space; Left/Right and buttons; « Précédente » disabled on first and « Suivante » on last; Escape, « Fermer » and backdrop close; focus returns to the trigger; live region announces « i / n »; swipe on the mobile project; `reducedMotion: "reduce"` shows no transition; `javaScriptEnabled: false` makes the trigger open the full-size WebP; a failed image (route abort) shows « Cette capture n'a pas pu être chargée. » and the full-size link
+- [x] T020 [P] [US2] `tests/unit/gallery-navigation.test.ts` for pure helpers: index clamping without wrap, swipe threshold 50 px, ignored swipe when zoomed, neighbor indexes to preload
+- [x] T021 [P] [US2] `tests/e2e/project-gallery.spec.ts`: for each slug, stage headings and capture order match `app/data/project-galleries.json`; open by click, Enter and Space; Left/Right and buttons; « Précédente » disabled on first and « Suivante » on last; Escape, « Fermer » and backdrop close; focus returns to the trigger; live region announces « i / n »; swipe on the mobile project; `reducedMotion: "reduce"` shows no transition; `javaScriptEnabled: false` makes the trigger open the full-size WebP; a failed image (route abort) shows « Cette capture n'a pas pu être chargée. » and the full-size link
 
 ### Implementation for User Story 2
 
-- [ ] T022 [P] [US2] `app/components/gallery/galleryNavigation.ts` — pure helpers tested by T020
-- [ ] T023 [US2] `app/components/gallery/ProjectGallery.tsx` — one `<section>` per non-empty stage with an `h2`; `<figure>` per capture with link fallback to the full variant, `<img>` with `width`, `height`, `srcset`, `sizes="(min-width: 1100px) 960px, 100vw"`, `decoding="async"`, `loading="eager"` only for the first capture; `figcaption` with the caption; displayed width `min(100%, Npx)`
-- [ ] T024 [US2] `app/components/gallery/GalleryLightbox.tsx` — native `<dialog>` opened with `showModal()`, labelled by the caption; image, caption, « i / n », « Ouvrir l'image en taille réelle »; « Précédente », « Suivante », « Fermer »; polite live region; error state; scroll lock; Motion fade/scale disabled under reduced motion
-- [ ] T025 [US2] `app/components/gallery/useGalleryNavigation.ts` — keyboard (Left, Right; Escape handled by the dialog), pointer swipe ignored when `visualViewport.scale > 1`, preload of neighbor full variants, focus return to the trigger, backdrop click close
-- [ ] T026 [P] [US2] `app/styles/gallery.css` (BEM blocks `gallery`, `lightbox`; `touch-action: pan-x pan-y pinch-zoom` on the lightbox image; visible focus) and import it after `global.css` in `app/root.tsx`
-- [ ] T027 [US2] Replace the `project.media` rendering in `app/routes/project-detail.tsx` with `ProjectGallery` fed by `getProjectGallery(project.slug)`; run T020–T021 (they must pass)
+- [x] T022 [P] [US2] `app/components/gallery/galleryNavigation.ts` — pure helpers tested by T020
+- [x] T023 [US2] `app/components/gallery/ProjectGallery.tsx` — one `<section>` per non-empty stage with an `h2`; `<figure>` per capture with link fallback to the full variant, `<img>` with `width`, `height`, `srcset`, `sizes="(min-width: 1100px) 960px, 100vw"`, `decoding="async"`, `loading="eager"` only for the first capture; `figcaption` with the caption; displayed width `min(100%, Npx)`
+- [x] T024 [US2] `app/components/gallery/GalleryLightbox.tsx` — native `<dialog>` opened with `showModal()`, labelled by the caption; image, caption, « i / n », « Ouvrir l'image en taille réelle »; « Précédente », « Suivante », « Fermer »; polite live region; error state; scroll lock; Motion fade/scale disabled under reduced motion
+- [x] T025 [US2] `app/components/gallery/useGalleryNavigation.ts` — keyboard (Left, Right; Escape handled by the dialog), pointer swipe ignored when `visualViewport.scale > 1`, preload of neighbor full variants, focus return to the trigger, backdrop click close
+- [x] T026 [P] [US2] `app/styles/gallery.css` (BEM blocks `gallery`, `lightbox`; `touch-action: pan-x pan-y pinch-zoom` on the lightbox image; visible focus) and import it after `global.css` in `app/root.tsx`
+- [x] T027 [US2] Replace the `project.media` rendering in `app/routes/project-detail.tsx` with `ProjectGallery` fed by `getProjectGallery(project.slug)`; run T020–T021 (they must pass)
 
 **Checkpoint**: Galleries work on the seven case studies with the current page layout
 

@@ -19,6 +19,7 @@
 | `--masked-dir <path>` | No | `docs/galerie-validation/copies-masquees` |
 | `--masks <path>` | No | `docs/galerie-validation/outils/masques.json` |
 | `--legacy-dir <path>` | No | `ancien-portfolio/images` (read-only) |
+| `--selection <path>` | No | `app/data/project-galleries.json` (used for negative checks on a copy) |
 | `app/data/project-galleries.json` | Yes | versioned selection |
 
 All inputs are opened read-only. The script never writes inside `ancien-portfolio/`,
@@ -57,10 +58,14 @@ Messages name the capture and the guard, never a masked value.
 ## Encoding rules
 
 - `full` variant: source width capped at 1600 px; `medium` variant: 960 px when the source
-  is wider than 1200 px.
-- For each variant: encode lossless and lossy (quality 86, effort 6); keep lossless unless
-  lossy is at least 25 % smaller. Record the chosen mode.
-- No metadata is written (no `withMetadata`, no ICC profile); colors are converted to sRGB.
+  is wider than 1200 px, kept only if it is at least 25 % smaller than the full variant
+  (downscaled text screenshots lose their compact palette and can get heavier).
+- For each variant: encode lossless and lossy (quality 86, effort 6, smart subsampling);
+  keep lossless unless lossy is at least 25 % smaller. Record the chosen mode per variant.
+- Masked captures are always lossless: lossy encoding shifts mask edges by up to 10 levels,
+  lossless keeps every mask pixel exactly at the fill color (measured deviation 0).
+- Fully opaque sources lose their unused alpha channel. No metadata is written (no
+  `withMetadata`, no ICC profile); colors are converted to sRGB.
 
 ## `media:verify` (versioned outputs only)
 

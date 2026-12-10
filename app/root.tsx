@@ -4,6 +4,7 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "./styles/tokens.css";
 import "./styles/global.css";
 import "./styles/typography.css";
+import "./styles/gallery.css";
 
 import { MotionConfig, motion } from "motion/react";
 import type { ReactNode } from "react";

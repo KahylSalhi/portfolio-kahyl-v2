@@ -42,23 +42,28 @@ Reading order along the thread (direction A):
   the enlarged view instead; the link keeps an accessible name « Agrandir : {alt} ».
 - Only the first capture of the page uses `loading="eager"`.
 - Displayed width: `min(100%, {w}px)`, one capture per row; never cropped
-  (`object-fit` not used to crop).
+  (`object-fit` not used to crop). `sizes` is `(min-width: 80rem) 68rem, calc(100vw - 5rem)`,
+  the gallery column being at most 68rem wide.
+- The gallery region carries `data-interactive="true"` once hydrated; before that the
+  triggers behave as plain links.
 
 ## Enlarged view
 
 | Aspect | Contract |
 |---|---|
-| Element | Native modal dialog, labelled by the capture caption, `aria-modal` behavior from the platform |
+| Element | Native modal dialog (`showModal()`), labelled by the capture caption, full-screen charcoal background |
 | Content | Image (full variant), caption, position « {i} / {n} », link « Ouvrir l'image en taille réelle » |
 | Controls | « Précédente », « Suivante », « Fermer » buttons with visible focus; unavailable (disabled) at the ends |
-| Keys | Left / Right: previous / next · Escape: close · Tab cycles inside the dialog |
+| Keys | Left / Right: previous / next · Escape: close · Tab and Shift+Tab cycle inside the dialog |
 | Touch | Horizontal swipe ≥ 50 px changes capture when the page is not zoomed; two-finger zoom allowed |
-| Pointer | Click on the backdrop closes |
-| Focus | Moves to the dialog on open; returns to the originating trigger on close |
-| Announcements | Position and caption change are announced through a polite live region |
+| Pointer | Click on an empty area around the image and text closes |
+| Focus | Moves into the dialog on open; on close, returns to the trigger of the capture shown last (the originating one when the user did not navigate) |
+| Announcements | After a navigation, « Capture i sur n » and the caption are announced through a polite live region |
 | Loading | Previous and next full variants are preloaded; on error, message « Cette capture n'a pas pu être chargée. » plus the full-size link |
 | Motion | Short fade/scale through Motion; none when reduced motion is requested |
 | Scroll | Page scroll is locked while open and restored on close |
+| Size | The capture fits the free area without cropping or distortion; small captures are enlarged up to twice their natural size so that code stays readable |
+| Ends | « Précédente » and « Suivante » carry `aria-disabled="true"` at the ends and stay focusable |
 
 ## Cisco « Plan d'adressage vérifié » (direction C)
 

@@ -2,10 +2,16 @@ import type { MetaFunction } from "react-router";
 import { Link, useLoaderData } from "react-router";
 import { PageLayout } from "../components/editorial/PageLayout";
 import { Reveal } from "../components/editorial/Reveal";
+import { ProjectGallery } from "../components/gallery/ProjectGallery";
+import { getProjectGallery } from "../data/galleries";
 import { getProjectBySlug, projects } from "../data/projects";
 
 export async function loader({ params }: { params: { slug?: string } }) {
-  return { project: getProjectBySlug(params.slug) };
+  const project = getProjectBySlug(params.slug);
+  return {
+    project,
+    gallery: project ? (getProjectGallery(project.slug) ?? null) : null,
+  };
 }
 
 export const meta: MetaFunction = ({ params }) => {
@@ -25,7 +31,7 @@ export const meta: MetaFunction = ({ params }) => {
 };
 
 export default function ProjectDetail() {
-  const { project } = useLoaderData<typeof loader>();
+  const { project, gallery } = useLoaderData<typeof loader>();
 
   if (!project) {
     return (
@@ -69,30 +75,7 @@ export default function ProjectDetail() {
           </div>
         </header>
 
-        {project.media?.length ? (
-          <div
-            aria-label="Visuels du projet"
-            className="project-detail__gallery"
-            role="region"
-          >
-            {project.media.map((image, index) => (
-              <Reveal key={image.src}>
-                <figure className="project-detail__figure">
-                  <span className="project-detail__figure-index mono">
-                    VISUEL / {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <img
-                    alt={image.alt}
-                    decoding="async"
-                    loading="lazy"
-                    src={image.src}
-                  />
-                  <figcaption>{image.caption}</figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-        ) : null}
+        {gallery ? <ProjectGallery gallery={gallery} key={gallery.slug} /> : null}
 
         <div className="case-study">
           <Reveal>

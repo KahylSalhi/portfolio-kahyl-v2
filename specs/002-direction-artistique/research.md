@@ -38,6 +38,13 @@ taken on 2026-12-10 on the 35 selected captures (read-only).
   bytes on UI captures); AVIF (better compression but slower encoding and visible blur on
   small text at equal size; WebP was required by the owner).
 
+**Measured on 2026-12-10 (sharp 0.35.6)**: all 35 sources are opaque; lossless wins for
+29 of 35 full variants (code and terminal captures: e.g. config-rip 10 KB lossless vs
+85 KB lossy). Lossy at quality 86 was visually indistinguishable on terminal text at 1:1.
+Masked captures are forced lossless (mask edge deviation up to 10 levels when lossy, 0 when
+lossless). Result: 41 WebP files, 0.93 MB in total, 0.76 MB for full variants alone
+(−66.6 % against 2.27 MB of sources).
+
 ## R3 — Separation between private inputs and versioned outputs
 
 - **Decision**: Two committed, public files drive the site; private files are read only by
@@ -99,6 +106,12 @@ taken on 2026-12-10 on the 35 selected captures (read-only).
   50 px horizontal threshold and is ignored while the page is pinch-zoomed
   (`visualViewport.scale > 1`); `touch-action: pan-x pan-y pinch-zoom` keeps two-finger zoom
   (FR-018); no wrap at the ends (spec edge case).
+
+**Implementation note (2026-12-10)**: swipe is read from touch events rather than pointer
+events: with `touch-action: pan-x pan-y pinch-zoom` the browser claims horizontal pans and
+cancels pointer streams, while touch events still report the gesture. Closing goes through
+the dialog `cancel` event and the component's own handlers, never through the queued
+`close` event, which could otherwise undo a quick reopening.
 
 ## R6 — Image delivery and layout performance
 
