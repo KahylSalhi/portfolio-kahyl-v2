@@ -82,6 +82,30 @@ Points à vérifier :
 C'est un **autre laboratoire** que le projet RIP. Aucune page ne le décrit : son rattachement est à
 confirmer. Il ne doit pas devenir un huitième projet sans ton accord.
 
+Relations établies par l'historique :
+- les deux images sont ajoutées ensemble le 2026-04-15 (commit `28b9737`), un mois avant le projet RIP ;
+- elles ne figurent que dans le carrousel de l'accueil (commits `f38833b`, `1f0ad74`), avec les légendes
+  « Configuration réseau avec Packet Tracer. » et « Test de ping. », puis sont retirées le 2026-05-05
+  (commit `b2af38c`) ;
+- pendant la même période, l'accueil présentait une carte « Configuration d'un réseau avec routage
+  statique », sans image ni lien réel, supprimée le 2026-05-11 (commit `5fbd8f9`), le jour de l'ajout
+  des images RIP (commit `2570aaa`) ;
+- différences avec le projet RIP : routeurs 1941 au lieu de 2911, switchs 2960, noms PC-A et PC1,
+  deux routeurs au lieu de trois.
+
+Un lien avec la carte « routage statique » est plausible, mais aucune image ne montre de route statique :
+rien ne le prouve.
+
+### Éléments confirmant l'origine Packet Tracer des captures Cisco
+
+- Fenêtres Packet Tracer : onglets Physical, Config, CLI, Attributes, titre « IOS Command Line
+  Interface » ; invite « Cisco Packet Tracer PC Command Line 1.0 » côté PC.
+- Modèles d'équipements proposés par Packet Tracer : 2911 (RIP), 1941 et 2960-24TT (second labo).
+- Cohérence interne : les adresses configurées sur Router0 et Router3 correspondent aux réseaux joints
+  par les pings de PC1 ; les TTL (126, 125) correspondent au nombre de routeurs traversés.
+- Trace de saisie réelle : une commande mal tapée refusée par IOS (« % Invalid input ») dans
+  `config-rip2.png`.
+
 ### Assistant de diagnostic système et réseau — pages `assistant-diagnostic-detail.html` et `projet-ia.html` (supprimée)
 
 | Image | Contenu vérifié | Statut | Niveau |
@@ -151,6 +175,21 @@ un équipement « PC1 » est typé « Imprimante » : incohérence des données 
 | `ecole.jpg` | Logo CFA INSTA (PNG malgré l'extension) | **Reprise** | Vert |
 | `pp.jpeg` = `photo-profil.jpeg` | Portrait | Ancien accueil | À décider : photo personnelle ; un symbole en bas à droite ressemble au filigrane visible ajouté aux images générées ou retouchées avec Gemini. À vérifier avant tout usage comme photo réelle |
 | `bash-1.jpeg` | Photo d'écran prise au téléphone : TP de navigation dans les dossiers et `apt` | Ancien carrousel (historique) | **Rouge** : autre nom d'hôte, chemins personnels, invite `sudo`, métadonnées EXIF de l'appareil ; sans rapport avec les sept projets |
+
+## Copies masquées et galerie de validation
+
+Les 13 captures dont le contenu sensible est identifié avec certitude ont une copie masquée par aplats
+opaques : les 4 captures `projet-ia-*` de l'interface (barre du navigateur), `projet-surveillance-resultat`,
+`projet-linux-test`, `projet-linux-test2`, `linux-quit` (nom d'hôte, adresses réelles),
+`vigilflow-dashboard`, `vigilflow-ajout-machine` (e-mail), `linux-crea`, `linux-sup`, `linux-liste`
+(prénom d'une personne tierce). Les originaux sont intacts.
+
+Contrôle automatique de chaque copie : tous les pixels des zones masquées ont la couleur de l'aplat et une
+opacité de 255, aucun pixel hors des zones n'a changé, et le PNG exporté ne contient que les blocs `IHDR`,
+`IDAT` et `IEND` (aucune métadonnée). Les PNG d'origine n'ont pas non plus de bloc texte ni EXIF.
+
+La galerie locale (`docs/galerie-validation/`, non versionnée) affiche les 41 captures et le second
+laboratoire, et permet de valider les images une par une puis d'exporter l'inventaire validé.
 
 ## Lacunes
 
