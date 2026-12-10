@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Exploration visuelle — comparaison des trois directions</title>
+<link rel="stylesheet" href="base.css">
+<style>
+body { padding: 40px 32px 80px; background: #2a2a29; color: var(--ivory); }
+h1 { margin: 0 0 8px; font: 500 40px/1.1 var(--display); letter-spacing: -.02em; }
+.intro { margin: 0 0 32px; max-width: 80ch; font: 400 16px/1.55 var(--body); color: rgba(245,243,238,.72); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+.col h2 { margin: 0 0 4px; font: 500 24px/1.2 var(--display); }
+.col p { margin: 0 0 14px; font: 400 14px/1.5 var(--body); color: rgba(245,243,238,.65); min-height: 4.5em; }
+.col a { color: #9db0ff; font: 500 14px/1 var(--body); display: inline-block; margin-bottom: 14px; }
+.frame { position: relative; width: 100%; aspect-ratio: 1540 / 8700; overflow: hidden; background: #8d8a83; }
+.frame iframe { position: absolute; left: 0; top: 0; width: 1540px; height: 8700px; border: 0; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<h1>Trois directions artistiques</h1>
+<p class="intro">Maquettes statiques, hors application, construites avec les polices, les couleurs, les textes et les captures réels du portfolio. La scène 3D est représentée telle qu’elle existe ; elle n’est pas modifiée. Les textes des fiches sont repris à l’identique : leur réécriture est une étape séparée.</p>
+<div class="grid">
+  <div class="col"><h2>A — Le fil</h2><p>Éditorial clair. Un câble bleu sort de la scène 3D et relie chaque section du site par des ports étiquetés avec leur route.</p><a href="direction-a-le-fil.html">Ouvrir en taille réelle</a><div class="frame"><iframe src="direction-a-le-fil.html" title="Direction A"></iframe></div></div>
+  <div class="col"><h2>B — La baie</h2><p>Immersif et sombre. Le site est une baie de brassage : rails, unités, voyants d’état. La hauteur d’une unité suit la preuve disponible.</p><a href="direction-b-la-baie.html">Ouvrir en taille réelle</a><div class="frame"><iframe src="direction-b-la-baie.html" title="Direction B"></iframe></div></div>
+  <div class="col"><h2>C — La topologie</h2><p>Affiche grand format. Le site et les projets se lisent comme un plan réseau, avec des segments déduits des technologies réellement utilisées.</p><a href="direction-c-la-topologie.html">Ouvrir en taille réelle</a><div class="frame"><iframe src="direction-c-la-topologie.html" title="Direction C"></iframe></div></div>
+</div>
+<script>
+  const fit = () => document.querySelectorAll(".frame").forEach((f) => {
+    f.querySelector("iframe").style.transform = `scale(${f.clientWidth / 1540})`;
+  });
+  addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>
