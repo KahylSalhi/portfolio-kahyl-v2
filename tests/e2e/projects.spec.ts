@@ -92,12 +92,19 @@ test("case-study media remains legible on a portrait phone with reduced motion",
   await expect(figure.locator("img")).toHaveCSS("opacity", "1");
 });
 
-test("project previews reveal only the matching reviewed image on hover and focus", async ({
+test("project panels show the matching reviewed media before interaction", async ({
   page,
 }) => {
   await page.goto("/projets");
 
   await expect(page.locator(".project-index > li")).toHaveCount(7);
+  await expect(
+    page.getByRole("heading", { name: "Des idées mises à l’épreuve." }),
+  ).toBeVisible();
+  await expect(page.locator(".projects-hero")).toHaveCSS(
+    "background-color",
+    "rgb(24, 24, 24)",
+  );
   const passwordProject = page.getByRole("link", {
     name: /Testeur de mot de passe/,
   });
@@ -106,18 +113,29 @@ test("project previews reveal only the matching reviewed image on hover and focu
     passwordProject.locator(".project-card__technology"),
   ).toHaveText(["HTML", "CSS", "JavaScript"]);
   await passwordProject.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(450);
+  await expect(passwordProject.locator("xpath=..")).toHaveCSS(
+    "transform",
+    "none",
+  );
   const beforeHover = await passwordProject.boundingBox();
 
   await expect(passwordPreview.locator("img")).toHaveAttribute(
     "src",
     "/assets/images/projects/password-checker-code.png",
   );
-  await expect(passwordPreview).toHaveCSS("opacity", "0");
+  await expect(passwordPreview).toHaveCSS("opacity", "1");
   await passwordProject.hover();
   await expect(passwordPreview).toHaveCSS("opacity", "1");
   const afterHover = await passwordProject.boundingBox();
-  expect(afterHover).toEqual(beforeHover);
+  expect({
+    x: afterHover?.x,
+    width: afterHover?.width,
+    height: afterHover?.height,
+  }).toEqual({
+    x: beforeHover?.x,
+    width: beforeHover?.width,
+    height: beforeHover?.height,
+  });
 
   await page.mouse.move(0, 0);
   let projectFocused = false;

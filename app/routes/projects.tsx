@@ -1,6 +1,5 @@
 import type { MetaFunction } from "react-router";
 import { Link } from "react-router";
-import { PageIntro } from "../components/editorial/PageIntro";
 import { PageLayout } from "../components/editorial/PageLayout";
 import { Reveal } from "../components/editorial/Reveal";
 import { projects } from "../data/projects";
@@ -17,13 +16,38 @@ export const meta: MetaFunction = () => [
 export default function Projects() {
   return (
     <PageLayout>
-      <main className="page-content" id="contenu">
-        <PageIntro
-          index="01"
-          title="Des idées mises à l’épreuve."
-          description="Études de cas issues du portfolio précédent. Les démonstrations, simulations et informations à confirmer sont signalées comme telles."
-        />
-        <ol className="project-index">
+      <main className="page-content project-index-page" id="contenu">
+        <section aria-labelledby="projects-title" className="projects-hero">
+          <p className="projects-hero__eyebrow mono">
+            Portfolio / BTS SIO — SISR
+          </p>
+          <div className="projects-hero__title-wrap">
+            <h1 id="projects-title">
+              Des idées
+              <span> mises à l’épreuve.</span>
+            </h1>
+            <p className="projects-hero__description">
+              Études de cas issues du portfolio précédent. Les démonstrations,
+              simulations et informations à confirmer sont signalées comme
+              telles.
+            </p>
+          </div>
+          <div aria-hidden="true" className="projects-hero__count">
+            <span>07</span>
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="projects-hero__footer mono">
+            <span>01 — 07 / Études de cas</span>
+            <span>Systèmes · Réseaux · Développement</span>
+          </div>
+        </section>
+        <div className="project-index__intro mono">
+          <span>Index des projets</span>
+          <span>Ouvrir une étude ↘</span>
+        </div>
+        <ol aria-label="Sept projets" className="project-index">
           {projects.map((project, index) => (
             <li className="project-index__item" key={project.slug}>
               <Reveal>
@@ -31,10 +55,13 @@ export default function Projects() {
                   className={`project-card${project.media?.[0] ? " project-card--has-preview" : ""}`}
                   to={`/projets/${project.slug}`}
                 >
-                  <span className="project-card__number mono">
+                  <span aria-hidden="true" className="project-card__number mono">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="project-card__body">
+                    <span className="project-card__eyebrow mono">
+                      {project.statusLabel}
+                    </span>
                     <span className="project-card__title">{project.title}</span>
                     <span className="project-card__summary">
                       {project.summary}
@@ -51,9 +78,6 @@ export default function Projects() {
                       ))}
                     </span>
                   </span>
-                  <span className="project-card__status mono">
-                    {project.statusLabel}
-                  </span>
                   {project.media?.[0] ? (
                     <span
                       aria-hidden="true"
@@ -66,16 +90,22 @@ export default function Projects() {
                         src={project.media[0].src}
                       />
                     </span>
-                  ) : null}
+                  ) : (
+                    <span aria-hidden="true" className="project-card__art">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                  )}
                   <span aria-hidden="true" className="project-card__arrow">
-                    ↗
+                    Ouvrir <span>↗</span>
                   </span>
                 </Link>
               </Reveal>
             </li>
           ))}
         </ol>
-        <p className="editorial-note">
+        <p className="editorial-note project-index-page__note">
           Les informations sont limitées aux éléments recensés. Les dates, rôles
           individuels et résultats non vérifiés ne sont pas extrapolés.
         </p>
