@@ -61,7 +61,7 @@ Le code source complet existe aussi dans `ancien-portfolio/testeur-mdp/`.
 | `topologie-cisco.png` | 3 routeurs 2911 (Router0, Router3, Router2), 3 PC | **Reprise** | Vert |
 | `config-rip.png` | CLI de Router0 : interfaces, `router rip`, `version 2`, `network`, `no auto-summary` | Oubliée | Vert : adressage de simulation Packet Tracer |
 | `config-rip3.png` | CLI de Router3 : interfaces série, LAN, RIP v2 | Oubliée | Vert : adressage de simulation |
-| `config-rip2.png` | CLI de Router3, quasi doublon de `config-rip3.png` | Retirée de la page (historique, 2026-05-20) | Vert, redondante |
+| `config-rip2.png` | CLI de Router3 : même saisie que `config-rip3.png`, cadrage presque identique | Retirée de la page (historique, 2026-05-20) | Vert, doublon sans information complémentaire |
 | `ping-cisco.png` | Ping depuis PC1 vers deux réseaux distants, réponses reçues | Oubliée | Vert : adressage de simulation |
 
 Points à vérifier :
@@ -102,9 +102,13 @@ rien ne le prouve.
   Interface » ; invite « Cisco Packet Tracer PC Command Line 1.0 » côté PC.
 - Modèles d'équipements proposés par Packet Tracer : 2911 (RIP), 1941 et 2960-24TT (second labo).
 - Cohérence interne : les adresses configurées sur Router0 et Router3 correspondent aux réseaux joints
-  par les pings de PC1 ; les TTL (126, 125) correspondent au nombre de routeurs traversés.
-- Trace de saisie réelle : une commande mal tapée refusée par IOS (« % Invalid input ») dans
-  `config-rip2.png`.
+  par les pings de PC1 ; TTL 126 vers le LAN de Router3 (2 routeurs traversés) et 125 vers celui de
+  Router2 (3 routeurs), à partir du TTL initial de 128 d'un PC.
+- Trace de saisie réelle : dans `config-rip.png` (Router0), la commande mal tapée « no shurdown » est
+  refusée par IOS (« % Invalid input »), puis corrigée en « no shutdown ».
+
+Correction du 2026-12-10 : une version précédente de cet inventaire attribuait à tort cette faute de
+frappe à `config-rip2.png` et inversait le nombre de routeurs traversés.
 
 ### Assistant de diagnostic système et réseau — pages `assistant-diagnostic-detail.html` et `projet-ia.html` (supprimée)
 
