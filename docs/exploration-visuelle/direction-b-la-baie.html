@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Direction B — La baie</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* ---------- Direction B : la baie ----------
+   Le site est une baie de brassage vue de face, la nuit. Rails percés, unités
+   empilées, voyants d'état. Immersif et sombre, avec l'ivoire en contrepoint. */
+.b { background: var(--charcoal); color: var(--ivory); padding: 0 72px; }
+.b::before, .b::after { /* rails de montage */
+  content: ""; position: absolute; top: 0; bottom: 0; width: 34px;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 9px, #0d0d0d 9px 19px, transparent 19px 44px) center / 12px 100% no-repeat,
+    #262625;
+  border-left: 1px solid #333331; border-right: 1px solid #333331;
+}
+.b::before { left: 20px; } .b::after { right: 20px; }
+.b .u-scale { position: absolute; left: 58px; top: 0; bottom: 0; width: 20px;
+  background: repeating-linear-gradient(to bottom, rgba(245,243,238,.18) 0 1px, transparent 1px 44px); }
+.b .nav { display: flex; justify-content: space-between; align-items: center; height: 88px; padding: 0 36px; border-bottom: 1px solid #2d2d2b; font: 450 15px/1 var(--body); color: rgba(245,243,238,.78); }
+.b .nav .brand { display: flex; align-items: center; gap: 12px; font: 600 17px/1 var(--display); color: var(--ivory); }
+.b .nav nav { display: flex; gap: 32px; }
+.b .nav .is-current { color: var(--ivory); }
+.b .nav .is-current::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 10px var(--blue); margin-right: 8px; vertical-align: 2px; }
+.b .led { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px rgba(49,91,255,.18), 0 0 14px rgba(49,91,255,.9); flex: none; }
+.b .led.sim { background: var(--ivory); box-shadow: 0 0 0 3px rgba(245,243,238,.12), 0 0 12px rgba(245,243,238,.6); }
+.b .led.tbc { background: var(--coral); box-shadow: 0 0 0 3px rgba(255,112,73,.18), 0 0 14px rgba(255,112,73,.85); }
+.b .led.off { background: #4a4946; box-shadow: none; }
+
+/* hero : la scène occupe la baie, le titre s'y superpose */
+.b .hero { position: relative; height: 820px; padding: 0 36px; border-bottom: 1px solid #2d2d2b; }
+.b .hero .scene { position: absolute; right: 20px; top: 20px; width: 690px; opacity: .95; }
+.b .hero .scene-note { position: absolute; right: 60px; top: 30px; }
+.b .hero .status { position: absolute; left: 36px; top: 56px; display: flex; align-items: center; gap: 12px; font: 450 16px/1.45 var(--body); color: rgba(245,243,238,.8); max-width: 34ch; }
+.b .hero h1 { position: absolute; left: 30px; bottom: 150px; margin: 0; font: 600 150px/.84 var(--display); letter-spacing: -.045em; text-transform: uppercase; }
+.b .hero h1 span { display: block; }
+.b .hero h1 span + span { padding-left: .35em; }
+.b .hero .foot { position: absolute; left: 36px; right: 36px; bottom: 44px; display: flex; justify-content: space-between; align-items: center; }
+.b .hero .foot p { margin: 0; font: 400 19px/1.5 var(--body); color: rgba(245,243,238,.75); max-width: 42ch; }
+.b .ctrls { display: flex; gap: 8px; font: 500 12px/1 var(--mono); }
+.b .ctrls span { padding: 9px 12px; border: 1px solid rgba(245,243,238,.25); color: rgba(245,243,238,.7); }
+.b .ctrls span.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.b .btns { display: flex; gap: 10px; }
+.b .btn { display: inline-flex; align-items: center; height: 50px; padding: 0 22px; font: 500 15px/1 var(--body); }
+.b .btn--blue { background: var(--blue); color: #fff; }
+.b .btn--line { border: 1px solid rgba(245,243,238,.35); }
+
+/* unités : façades de rack */
+.b .unit { position: relative; margin: 14px 0; background: #1f1f1e; border: 1px solid #2f2f2d; }
+.b .unit::before, .b .unit::after { /* vis de fixation */
+  content: ""; position: absolute; top: 14px; width: 9px; height: 9px; border-radius: 50%;
+  background: radial-gradient(circle, #555 0 30%, #2a2a28 31%); border: 1px solid #3a3a38;
+}
+.b .unit::before { left: 14px; } .b .unit::after { right: 14px; }
+.b .tag { font: 400 13px/1.4 var(--mono); color: rgba(245,243,238,.5); }
+.b .vent { background: repeating-linear-gradient(90deg, #121212 0 6px, transparent 6px 12px); opacity: .9; }
+.b h2 { margin: 0; font: 500 68px/.98 var(--display); letter-spacing: -.035em; }
+.b .profile { display: grid; grid-template-columns: 1.1fr 1fr 120px; gap: 56px; padding: 64px 64px 64px 64px; margin-top: 56px; }
+.b .profile p { font: 400 18px/1.6 var(--body); color: rgba(245,243,238,.75); max-width: 46ch; }
+.b .ports { list-style: none; margin: 0; padding: 0; }
+.b .ports li { display: grid; grid-template-columns: 16px 64px 1fr; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid #2f2f2d; font: 400 16px/1.4 var(--body); }
+.b .ports b { font-weight: 600; display: block; }
+.b .ports time { font: 400 13px/1 var(--mono); color: rgba(245,243,238,.5); }
+.b .textlink { display: inline-block; margin-top: 18px; font: 500 16px/1 var(--body); border-bottom: 2px solid var(--blue); padding-bottom: 6px; }
+
+.b .section-head { display: flex; justify-content: space-between; align-items: end; padding: 96px 36px 36px; }
+.b .section-head p { margin: 0; font: 400 18px/1.55 var(--body); color: rgba(245,243,238,.65); max-width: 36ch; }
+.b .pu { display: grid; grid-template-columns: 1fr 560px; gap: 48px; padding: 44px 56px 44px 64px; align-items: center; }
+.b .pu .label { display: flex; align-items: center; gap: 10px; font: 500 14px/1 var(--body); color: rgba(245,243,238,.85); margin-bottom: 22px; }
+.b .pu h3 { margin: 0 0 14px; font: 500 42px/1.04 var(--display); letter-spacing: -.025em; }
+.b .pu p { margin: 0 0 16px; font: 400 17px/1.55 var(--body); color: rgba(245,243,238,.7); max-width: 42ch; }
+.b .screen { background: #0c0c0c; border: 1px solid #3a3a38; padding: 12px; border-radius: 4px; }
+.b .screen img { width: 100%; height: 240px; object-fit: cover; object-position: left top; }
+.b .patch { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 60px 64px; margin-bottom: 64px; }
+.b .patch h2 { font-size: 92px; }
+.b .rj { display: flex; gap: 16px; }
+.b .rj a { display: grid; justify-items: center; gap: 12px; font: 500 14px/1 var(--body); }
+.b .rj a i { width: 92px; height: 70px; background: #0d0d0d; border: 1px solid #444; position: relative; }
+.b .rj a i::before { content: ""; position: absolute; left: 22px; right: 22px; top: 14px; bottom: 18px; border: 2px solid #2b2b2b; }
+.b .rj a i::after { content: ""; position: absolute; left: 36px; right: 36px; bottom: 10px; height: 8px; background: #2b2b2b; }
+.b .rj a.live i { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+
+/* projets : élévation de baie */
+.b .p-head { padding: 96px 36px 48px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 48px; }
+.b .p-head h1 { margin: 0; font: 500 120px/.9 var(--display); letter-spacing: -.045em; }
+.b .p-head p { font: 400 18px/1.55 var(--body); color: rgba(245,243,238,.7); max-width: 46ch; margin: 28px 0 0; }
+.b .legend { display: grid; gap: 12px; font: 450 14px/1 var(--body); color: rgba(245,243,238,.75); }
+.b .legend span { display: flex; gap: 10px; align-items: center; }
+.b .rack { padding-bottom: 72px; }
+.b .ru { display: grid; grid-template-columns: 56px 1fr 400px; gap: 40px; align-items: center; padding: 30px 56px 30px 48px; margin: 10px 0; }
+.b .ru.small { grid-template-columns: 56px 1fr 220px; padding-top: 22px; padding-bottom: 22px; }
+.b .ru .uno { font: 400 12px/1.3 var(--mono); color: rgba(245,243,238,.35); }
+.b .ru h3 { margin: 0 0 8px; font: 500 34px/1.06 var(--display); letter-spacing: -.02em; }
+.b .ru p { margin: 0; font: 400 16px/1.5 var(--body); color: rgba(245,243,238,.68); max-width: 52ch; }
+.b .ru .label { display: flex; align-items: center; gap: 10px; font: 500 13px/1 var(--body); margin-bottom: 14px; color: rgba(245,243,238,.85); }
+.b .ru .screen img { height: 170px; }
+.b .ru .vent { height: 46px; }
+.b .ru .tech { margin-top: 12px; }
+
+/* fiche : l'unité extraite */
+.b .back { display: inline-block; margin: 28px 36px 0; font: 500 15px/1 var(--body); color: #9db0ff; }
+.b .d-face { margin-top: 28px; padding: 64px 64px 56px; display: grid; grid-template-columns: 1fr 360px; gap: 64px; align-items: end; }
+.b .d-face h1 { margin: 0; font: 500 112px/.9 var(--display); letter-spacing: -.045em; }
+.b .d-face p { font: 400 21px/1.5 var(--body); color: rgba(245,243,238,.75); max-width: 36ch; margin: 28px 0 0; }
+.b .specs { margin: 0; display: grid; gap: 0; }
+.b .specs div { display: grid; grid-template-columns: 130px 1fr; padding: 14px 0; border-bottom: 1px solid #2f2f2d; font: 400 15px/1.4 var(--body); }
+.b .specs dt { color: rgba(245,243,238,.5); } .b .specs dd { margin: 0; }
+.b .d-screen { padding: 40px 64px; }
+.b .d-screen .screen img { height: auto; background: #fff; }
+.b .d-screen figcaption { padding-top: 14px; font: 400 14px/1.5 var(--body); color: rgba(245,243,238,.55); }
+.b .d-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0 72px; }
+.b .d-cols .unit { margin: 0; padding: 48px 48px 44px; }
+.b .d-cols h3 { margin: 0 0 18px; display: flex; gap: 12px; align-items: center; font: 500 28px/1.1 var(--display); letter-spacing: -.02em; }
+.b .d-cols ul { margin: 0; padding-left: 18px; }
+.b .d-cols li { font: 400 17px/1.6 var(--body); color: rgba(245,243,238,.75); margin-bottom: 8px; }
+.b .d-cols .warn { border-color: rgba(255,112,73,.5); }
+.b .d-cols .warn h3 { color: #ff9b7e; }
+
+/* ---------- B : mobile portrait ---------- */
+@media (max-width: 600px) {
+  .b { padding: 0 26px; }
+  .b::before, .b::after { width: 14px; background-size: 6px 100%, auto; }
+  .b::before { left: 4px; } .b::after { right: 4px; }
+  .b .u-scale { display: none; }
+  .b .nav { height: 72px; padding: 0 6px; }
+  .b .hero { height: auto; padding: 28px 6px 36px; display: flex; flex-direction: column; }
+  .b .hero > * { position: static !important; }
+  .b .hero .status { order: 0; font-size: 15px; }
+  .b .hero .scene-note { order: 1; margin-top: 24px; }
+  .b .hero .scene { order: 2; width: 100%; height: auto; }
+  .b .hero h1 { order: 3; font-size: 46px; margin-top: -36px; }
+  .b .hero h1 span + span { padding-left: .2em; }
+  .b .hero .foot { order: 4; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 24px; }
+  .b .hero .foot p { font-size: 17px; }
+  .b .btns { flex-wrap: wrap; }
+  .b .btn { height: 48px; padding: 0 18px; }
+  .b h2 { font-size: 36px; }
+  .b .unit::before, .b .unit::after { top: 10px; width: 7px; height: 7px; }
+  .b .unit::before { left: 10px; } .b .unit::after { right: 10px; }
+  .b .profile { grid-template-columns: 1fr; gap: 28px; padding: 40px 22px; margin-top: 32px; }
+  .b .profile p { font-size: 16px; }
+  .b .profile .vent { display: none; }
+  .b .ports li { grid-template-columns: 14px 56px 1fr; font-size: 15px; }
+  .b .section-head { display: block; padding: 56px 6px 20px; }
+  .b .section-head p { margin-top: 10px; font-size: 16px; }
+  .b .pu { grid-template-columns: 1fr; gap: 22px; padding: 36px 22px; }
+  .b .pu h3 { font-size: 28px; }
+  .b .pu p { font-size: 16px; }
+  .b .screen { padding: 8px; }
+  .b .screen img { height: 170px; }
+  .b .patch { grid-template-columns: 1fr; gap: 28px; padding: 40px 22px; }
+  .b .patch h2 { font-size: 44px; }
+  .b .rj a i { width: 76px; height: 58px; }
+  .b .rj a i::before { left: 18px; right: 18px; top: 11px; bottom: 15px; }
+  .b .rj a i::after { left: 30px; right: 30px; bottom: 8px; }
+  .b .p-head { grid-template-columns: 1fr; gap: 24px; padding: 56px 6px 28px; }
+  .b .p-head h1 { font-size: 50px; }
+  .b .p-head p { font-size: 16px; }
+  .b .ru, .b .ru.small { grid-template-columns: 1fr; gap: 14px; padding: 28px 22px; }
+  .b .ru h3 { font-size: 26px; }
+  .b .ru p { font-size: 15px; }
+  .b .ru .screen img { height: 150px; }
+  .b .ru.small .vent { display: none; }
+  .b .back { margin: 22px 6px 0; }
+  .b .d-face { grid-template-columns: 1fr; gap: 28px; padding: 40px 22px; }
+  .b .d-face h1 { font-size: 46px; }
+  .b .d-face p { font-size: 17px; }
+  .b .specs div { grid-template-columns: 96px 1fr; }
+  .b .d-screen { padding: 22px; }
+  .b .d-cols { grid-template-columns: 1fr; }
+  .b .d-cols .unit { padding: 32px 22px; }
+  .b .d-cols h3 { font-size: 24px; }
+  .b .d-cols li { font-size: 16px; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- ======================= ACCUEIL ======================= -->
+<p class="sheet-label">Direction B — La baie · Accueil <small>1440 px · contenus réels · scène 3D représentée, non modifiée</small></p>
+<section class="board b">
+  <span class="u-scale" aria-hidden="true"></span>
+  <header class="nav">
+    <span class="brand"><i class="led"></i>Kahyl Salhi</span>
+    <nav><span class="is-current">Accueil</span><span>Projets</span><span>Profil</span><span>Veille</span><span>École</span><span>Contact</span></nav>
+  </header>
+  <div class="hero">
+    <span class="scene-note">Scène 3D actuelle — représentation agrandie, non modifiée</span>
+    <svg class="scene" viewBox="0 0 580 480" aria-hidden="true">
+      <g stroke-width="2" opacity=".85">
+        <line x1="68" y1="117" x2="300" y2="162" stroke="#315bff"/><line x1="532" y1="140" x2="300" y2="162" stroke="#ff7049"/>
+        <line x1="300" y1="162" x2="112" y2="290" stroke="#315bff"/><line x1="300" y1="162" x2="480" y2="327" stroke="#315bff"/>
+        <line x1="112" y1="290" x2="188" y2="432" stroke="#315bff"/><line x1="480" y1="327" x2="532" y2="432" stroke="#f5f3ee"/>
+        <line x1="112" y1="290" x2="480" y2="327" stroke="#315bff"/><line x1="262" y1="35" x2="300" y2="162" stroke="#315bff"/>
+        <line x1="30" y1="387" x2="112" y2="290" stroke="#ff7049"/><line x1="532" y1="140" x2="480" y2="327" stroke="#315bff"/>
+      </g>
+      <circle cx="68" cy="117" r="15" fill="#315bff"/><circle cx="532" cy="140" r="10" fill="#ff7049"/>
+      <circle cx="188" cy="432" r="12" fill="#315bff"/><circle cx="532" cy="432" r="18" fill="#f5f3ee"/>
+      <circle cx="262" cy="35" r="9" fill="#315bff"/><circle cx="30" cy="387" r="10" fill="#ff7049"/>
+      <circle cx="112" cy="290" r="22" fill="#ff7049"/><circle cx="480" cy="327" r="30" fill="#f5f3ee"/>
+      <circle cx="300" cy="162" r="26" fill="#315bff"/>
+      <ellipse cx="300" cy="162" rx="43" ry="12" fill="none" stroke="#ff7049" stroke-width="2"/>
+    </svg>
+    <p class="status"><i class="led"></i><span><b style="color:#f5f3ee;font-weight:600">Kahyl Salhi</b>, étudiant en deuxième année de BTS SIO, option SISR.</span></p>
+    <h1><span>Building</span><span>Connections</span></h1>
+    <div class="foot">
+      <p>À la recherche d’une alternance en informatique, notamment en systèmes, réseaux ou support informatique.</p>
+      <div class="ctrls"><span class="on">Routeur</span><span>Switch</span><span>Serveur</span></div>
+      <div class="btns"><a class="btn btn--blue">Voir les projets</a><a class="btn btn--line">Me contacter</a></div>
+    </div>
+  </div>
+
+  <div class="unit profile">
+    <div>
+      <h2>Une formation, des expériences de terrain.</h2>
+      <p>Après un BAC STI2D option SIN puis une année de BUT Informatique, je poursuis mon parcours en deuxième année de BTS SIO SISR au CFA INSTA, à travers des projets concrets.</p>
+      <a class="textlink">Lire mon parcours</a>
+    </div>
+    <ul class="ports">
+      <li><i class="led"></i><time>2026</time><span><b>Stage Support IT</b>Groupe Casino</span></li>
+      <li><i class="led off"></i><time>2026 →</time><span><b>Employé polyvalent</b>Groupe Monoprix</span></li>
+      <li><i class="led off"></i><time>2025</time><span><b>Animateur école</b>Mairie de Montreuil</span></li>
+      <li><i class="led"></i><time>2019</time><span><b>Stage Support et découverte SI</b>AXA France</span></li>
+    </ul>
+    <div class="vent" aria-hidden="true"></div>
+  </div>
+
+  <div class="section-head"><h2>Projets</h2><p>Sept projets de formation autour des systèmes, des réseaux et du développement.</p></div>
+  <div class="unit pu">
+    <div><span class="label"><i class="led sim"></i>Simulation</span><h3>Infrastructure Cisco — RIP</h3><p>Simulation de routage dynamique présentée autour de RIP v2 dans Packet Tracer.</p><span class="tag">Cisco Packet Tracer / Cisco IOS / RIP v2</span></div>
+    <div class="screen"><img src="../../public/assets/images/projects/cisco-topology.png" alt="" style="background:#fff"></div>
+  </div>
+  <div class="unit pu">
+    <div><span class="label"><i class="led"></i>Prototype simulé</span><h3>VigilFlow — tableau de bord IT</h3><p>Prototype front-end avec équipements, filtres, incidents et états simulés.</p><span class="tag">HTML / CSS / JavaScript / localStorage</span></div>
+    <div class="screen"><img src="../../public/assets/images/projects/vigilflow-chart.png" alt=""></div>
+  </div>
+
+  <div class="unit patch" style="margin-top:56px">
+    <h2>Parlons de la suite.</h2>
+    <div class="rj"><a class="live"><i></i>Me contacter</a><a><i></i>Mon CV</a></div>
+  </div>
+</section>
+
+<!-- ======================= PROJETS ======================= -->
+<p class="sheet-label">Direction B — La baie · Projets <small>chaque projet est une unité ; la hauteur suit la preuve disponible, le voyant suit le statut</small></p>
+<section class="board b">
+  <span class="u-scale" aria-hidden="true"></span>
+  <header class="nav">
+    <span class="brand"><i class="led"></i>Kahyl Salhi</span>
+    <nav><span>Accueil</span><span class="is-current">Projets</span><span>Profil</span><span>Veille</span><span>École</span><span>Contact</span></nav>
+  </header>
+  <div class="p-head">
+    <div><h1>Des idées mises à l’épreuve.</h1><p>Démonstrations, simulations et prototypes réalisés en formation. Le voyant de chaque unité indique ce qui est vérifiable aujourd’hui.</p></div>
+    <div class="legend"><span><i class="led"></i>Démonstration ou prototype</span><span><i class="led sim"></i>Simulation</span><span><i class="led tbc"></i>Détails à confirmer</span></div>
+  </div>
+  <div class="rack">
+    <div class="unit ru"><span class="uno">U01–03</span><div><span class="label"><i class="led"></i>Démonstration pédagogique</span><h3>Testeur de mot de passe</h3><p>Démonstration web qui vérifie cinq critères simples de composition.</p><p class="tag tech">HTML / CSS / JavaScript</p></div><div class="screen"><img src="../../public/assets/images/projects/password-checker-code.png" alt=""></div></div>
+    <div class="unit ru"><span class="uno">U04–06</span><div><span class="label"><i class="led sim"></i>Simulation</span><h3>Infrastructure Cisco — RIP</h3><p>Simulation de routage dynamique présentée autour de RIP v2 dans Packet Tracer.</p><p class="tag tech">Cisco Packet Tracer / Cisco IOS / RIP v2</p></div><div class="screen"><img src="../../public/assets/images/projects/cisco-topology.png" alt="" style="background:#fff"></div></div>
+    <div class="unit ru small"><span class="uno">U07</span><div><span class="label"><i class="led"></i>Prototype à règles</span><h3>Assistant de diagnostic système et réseau</h3><p>Prototype pédagogique qui associe des mots-clés à des pistes de diagnostic prédéfinies.</p></div><div class="vent"></div></div>
+    <div class="unit ru small"><span class="uno">U08</span><div><span class="label"><i class="led tbc"></i>Détails à confirmer</span><h3>Script de surveillance réseau</h3><p>Script Bash présenté comme testant la disponibilité d'hôtes avec ping.</p></div><div class="vent"></div></div>
+    <div class="unit ru small"><span class="uno">U09</span><div><span class="label"><i class="led tbc"></i>Détails à confirmer</span><h3>Script de diagnostic Linux</h3><p>Script Bash sous WSL présenté comme regroupant plusieurs informations système.</p></div><div class="vent"></div></div>
+    <div class="unit ru"><span class="uno">U10–12</span><div><span class="label"><i class="led"></i>Prototype simulé</span><h3>VigilFlow — tableau de bord IT</h3><p>Prototype front-end avec équipements, filtres, incidents et états simulés.</p><p class="tag tech">HTML / CSS / JavaScript / localStorage</p></div><div class="screen"><img src="../../public/assets/images/projects/vigilflow-chart.png" alt=""></div></div>
+    <div class="unit ru"><span class="uno">U13–15</span><div><span class="label"><i class="led tbc"></i>Détails à confirmer</span><h3>Automatisation Bash et gestionnaire d’utilisateurs</h3><p>Entrée du portfolio historique consacrée à un menu Bash de gestion d'utilisateurs Linux.</p><p class="tag tech">Bash / Ubuntu</p></div><div class="screen"><img src="../../public/assets/images/projects/bash-user-manager-code.png" alt=""></div></div>
+  </div>
+</section>
+
+<!-- ======================= FICHE ======================= -->
+<p class="sheet-label">Direction B — La baie · Fiche projet (Cisco RIP) <small>l’unité « sortie » de la baie : façade, écran, puis fiches d’état</small></p>
+<section class="board b">
+  <span class="u-scale" aria-hidden="true"></span>
+  <header class="nav">
+    <span class="brand"><i class="led"></i>Kahyl Salhi</span>
+    <nav><span>Accueil</span><span class="is-current">Projets</span><span>Profil</span><span>Veille</span><span>École</span><span>Contact</span></nav>
+  </header>
+  <a class="back">← Tous les projets</a>
+  <div class="unit d-face">
+    <div><h1>Infrastructure Cisco — RIP</h1><p>Simulation de routage dynamique présentée autour de RIP v2 dans Packet Tracer.</p></div>
+    <dl class="specs">
+      <div><dt>Statut</dt><dd style="display:flex;gap:10px;align-items:center"><i class="led sim"></i>Simulation</dd></div>
+      <div><dt>Outils</dt><dd class="tag" style="color:#f5f3ee">Cisco Packet Tracer / Cisco IOS / RIP v2</dd></div>
+      <div><dt>Preuve</dt><dd>Capture de la topologie</dd></div>
+    </dl>
+  </div>
+  <figure class="unit d-screen" style="margin-top:14px"><div class="screen"><img src="../../public/assets/images/projects/cisco-topology.png" alt="Topologie Cisco Packet Tracer reliant des postes et des routeurs."></div><figcaption>Topologie présentée dans le portfolio précédent ; la simulation d'origine reste à confirmer.</figcaption></figure>
+  <div class="d-cols">
+    <section class="unit"><h3><i class="led"></i>Contexte</h3><ul><li>L'ancien portfolio décrit un exercice de routage sous Cisco Packet Tracer.</li></ul></section>
+    <section class="unit"><h3><i class="led"></i>Démarche</h3><ul><li>Une capture de topologie et des pages de configuration sont recensées dans l'audit.</li><li>Les pages historiques décrivent des commandes Cisco IOS et des tests par ping.</li></ul></section>
+    <section class="unit"><h3><i class="led"></i>Résultat</h3><ul><li>Une capture de topologie est disponible dans l'ancien portfolio.</li></ul></section>
+    <section class="unit warn"><h3><i class="led tbc"></i>Limites à confirmer</h3><ul><li>Aucun fichier de simulation d'origine n'a été recensé.</li><li>Les résultats complets et la contribution individuelle ne sont pas vérifiés.</li></ul></section>
+  </div>
+</section>
+
+</body>
+</html>

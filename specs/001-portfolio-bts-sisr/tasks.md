@@ -331,6 +331,21 @@ motion keeps media visible, and all unit/browser/accessibility/type/build checks
 - [X] T118 Recompose existing project captures and technical case-study sections with accessible numbered media, editorial spacing, subtle reveal/hover treatments, and portrait-responsive styling.
 - [X] T119 Add and run project-index/detail regression, accessibility, reduced-motion, portrait-responsive, type-check, and production-build checks; verify `ancien-portfolio/` and all out-of-scope pages remain unchanged. Do not deploy.
 
+## Phase 23: Premium Editorial Project Redesign
+
+**Goal**: Make the projects index and individual case studies immediately distinctive
+through expressive color blocking, oversized type, asymmetric compositions, and
+prominent approved media—without adding project claims or changing unrelated routes.
+
+**Independent Test**: Compare browser captures before/after on desktop and portrait
+mobile; confirm all seven projects, factual copy, routes, reviewed media, reduced-motion
+behavior, accessibility, responsive layouts, type-check, unit/browser tests, and build.
+The home hero and `ancien-portfolio/` remain unchanged; do not deploy.
+
+- [X] T120 Replace the understated project introduction/list styling with a full-bleed editorial hero and alternating, asymmetric, oversized project panels; show existing approved captures without hover and use only decorative network motifs where media is unavailable.
+- [X] T121 Recompose project details around a dark numbered case-study hero, technical labels, full-width approved-media feature, and contrasting editorial content sections; preserve all existing content and accessibility.
+- [X] T122 Capture before/after desktop and portrait-mobile browser views; run Playwright, accessibility/responsive checks, unit tests, TypeScript, and production build. Do not deploy.
+
 ## Parallel Opportunities
 
 - T051 can be authored while route registration in T052 is implemented.

@@ -1,0 +1,265 @@
+/* Short technology watch: reuses the .watch-* art direction, only tighter. */
+.watch-page--brief .watch-hero {
+  min-height: min(38rem, calc(100svh - 5.5rem));
+}
+
+.watch-page--brief .watch-hero h1 {
+  font-size: clamp(3.5rem, 12vw, 11rem);
+}
+
+.watch-page--brief .watch-hero__body {
+  padding-block: clamp(2.5rem, 6vh, 5rem);
+}
+
+.watch-page--brief .watch-content {
+  padding-top: 0;
+}
+
+.watch-page--brief .watch-section,
+.watch-page--brief .watch-sources {
+  padding-block: clamp(3rem, 5vw, 5rem);
+}
+
+.watch-page--brief .watch-section__content {
+  min-width: 0;
+}
+
+.watch-page--brief .watch-section__content h2,
+.watch-page--brief .watch-sources__heading h2,
+.watch-page--brief .watch-reflection h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.watch-page--brief .watch-note {
+  margin-top: 1rem;
+  color: var(--color-ink);
+}
+
+.watch-cite a {
+  margin-right: 0.15rem;
+  color: var(--color-electric);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-underline-offset: 0.2em;
+}
+
+.passkey-risks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passkey-risks li {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--color-coral);
+}
+
+.passkey-risks strong {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.passkey-risks span {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.passkey-diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(6rem, 0.8fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.passkey-node {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 0.75rem;
+  border: 1px solid rgb(245 243 238 / 26%);
+  text-align: center;
+}
+
+.passkey-node--active {
+  border-color: var(--color-coral);
+  background: rgb(255 112 73 / 10%);
+}
+
+.passkey-node strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-weight: 400;
+}
+
+.passkey-node span,
+.passkey-link span {
+  color: rgb(245 243 238 / 70%);
+  font-size: 0.72rem;
+}
+
+.passkey-link {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.passkey-link .passkey-link__arrow {
+  color: var(--color-coral);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.watch-flow .passkey-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1.25rem;
+}
+
+.watch-page--brief .watch-flow__detail h3 {
+  margin-top: 0;
+}
+
+.passkey-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.passkey-methods button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid rgb(245 243 238 / 45%);
+  background: transparent;
+  color: var(--color-paper);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.passkey-methods button[aria-pressed="true"] {
+  border-color: var(--color-coral);
+  background: var(--color-coral);
+  color: var(--color-ink);
+}
+
+.passkey-news {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passkey-news .watch-reference {
+  height: 100%;
+}
+
+.passkey-news time {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--color-ink);
+  font-size: 0.85rem;
+}
+
+.passkey-news .watch-reference h3 {
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.passkey-sources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-ink);
+}
+
+.passkey-sources li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.passkey-sources li > span {
+  color: var(--color-electric);
+  font-size: 0.72rem;
+}
+
+.passkey-sources h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.passkey-sources p {
+  margin: 0.25rem 0;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.passkey-sources a {
+  color: var(--color-electric);
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .watch-page--brief .watch-hero {
+    min-height: 32rem;
+  }
+
+  .passkey-risks,
+  .passkey-news {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .watch-page--brief .watch-hero h1 {
+    font-size: clamp(3.25rem, 17vw, 5.4rem);
+  }
+
+  .passkey-diagram {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .passkey-link__arrow {
+    transform: rotate(90deg);
+  }
+
+  .watch-flow .passkey-steps {
+    gap: 0.35rem;
+  }
+
+  .watch-flow .passkey-steps .watch-flow__step {
+    padding: 0.6rem 0.4rem;
+    font-size: 0.72rem;
+  }
+}
+
+/* "PASSKEYS." is wider than the former title: stack the hero before it clips. */
+@media (max-width: 1000px) {
+  .watch-page--brief .watch-hero__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.watch-flow .passkey-steps .watch-flow__step {
+  width: 100%;
+  height: 100%;
+}
+
+.watch-page--brief .watch-reflection h2 + p {
+  margin-top: 1.5rem;
+}

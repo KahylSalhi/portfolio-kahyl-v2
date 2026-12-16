@@ -1,128 +1,81 @@
 import { expect, test } from "@playwright/test";
 
-test("the Zero Trust flow is keyboard-operable and its policy decision responds to device state", async ({
+test("the Passkey diagram walks through a sign-in with the keyboard", async ({
   page,
 }) => {
   await page.goto("/veille-technologique");
 
   await expect(
-    page.getByRole("heading", { name: "ZERO TRUST." }),
+    page.getByRole("heading", { name: "PASSKEYS.", level: 1 }),
   ).toBeVisible();
-  const controlsStep = page.getByRole("button", {
-    name: "03 Contrôles",
+  const diagram = page.getByRole("group", {
+    name: "Schéma d’une connexion avec une Passkey",
   });
-  await controlsStep.evaluate((element) =>
+  await expect(diagram.getByText("Clé privée", { exact: true })).toBeVisible();
+  await expect(diagram.getByText("Clé publique", { exact: true })).toBeVisible();
+
+  await expect(diagram).toHaveAttribute("data-interactive", "true");
+
+  const unlockStep = diagram.getByRole("button", { name: "02 Déverrouillage" });
+  await unlockStep.evaluate((element) =>
     element.scrollIntoView({ block: "center", behavior: "instant" }),
   );
-  await controlsStep.focus();
-  await expect(controlsStep).toBeFocused();
-  await controlsStep.press("Enter");
+  await unlockStep.focus();
+  await unlockStep.press("Enter");
+
+  const face = diagram.getByRole("button", { name: "Visage" });
+  await face.focus();
+  await face.press("Enter");
+  await expect(face).toHaveAttribute("aria-pressed", "true");
   await expect(
-    page.getByRole("heading", { name: "Les droits et le contexte sont contrôlés." }),
+    diagram.getByText("Visage vérifié sur l’appareil."),
   ).toBeVisible();
 
-  const deviceControl = page.getByRole("button", { name: /État de l’appareil/ });
-  await deviceControl.focus();
-  await page.keyboard.press("Enter");
-  await expect(deviceControl).toHaveAttribute("aria-pressed", "true");
-
-  await page.getByRole("button", { name: "04 Décision" }).click();
-  await expect(page.getByText("Accès autorisé")).toBeVisible();
-  await expect(
-    page.getByText("Identité vérifiée et appareil conforme."),
-  ).toBeVisible();
-
-  await page.getByRole("button", { name: "03 Contrôles" }).click();
-  await page.getByRole("button", { name: /État de l’appareil/ }).click();
-  await page.getByRole("button", { name: "04 Décision" }).click();
-  await expect(page.getByText("Accès refusé")).toBeVisible();
+  await diagram.getByRole("button", { name: "Étape suivante" }).click();
+  await expect(diagram.getByText("Accès autorisé")).toBeVisible();
 });
 
-test("the watch page distinguishes dated references from the CERT-FR feed", async ({
+test("the four announcements are dated and the sources are clickable", async ({
   page,
 }) => {
   await page.goto("/veille-technologique");
 
-  await expect(page.getByText("20 juin 2025")).toBeVisible();
-  await expect(page.getByText("août 2020")).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: "Un flux, pas une publication de référence." }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Ouvrir les alertes CERT-FR" }),
-  ).toHaveAttribute("href", "https://www.cert.cyber.gouv.fr/alerte");
+  const news = page.getByRole("region", { name: "Quatre dates à retenir." });
+  await expect(news.getByRole("article")).toHaveCount(4);
+  for (const date of [
+    "1er mai 2025",
+    "7 mai 2026",
+    "13 juillet 2026",
+    "15 octobre 2026",
+  ]) {
+    await expect(news.getByText(date, { exact: true })).toBeVisible();
+  }
 
-  const newsSection = page.getByRole("region", {
-    name: "L’évolution du Zero Trust en 2026",
-  });
-  await expect(newsSection).toBeVisible();
-  await expect(
-    newsSection.getByRole("article"),
-  ).toHaveCount(3);
-  await expect(
-    newsSection.getByText("14 janvier 2026", { exact: true }),
-  ).toBeVisible();
-  await expect(
-    newsSection.getByText("19 mars 2026", { exact: true }),
-  ).toBeVisible();
-  await expect(
-    newsSection.getByText("15 septembre 2026", { exact: true }),
-  ).toBeVisible();
-  await expect(
-    newsSection.getByText(/aucun statut de lecture n’est renseigné/i),
-  ).toBeVisible();
-  await expect(
-    newsSection.getByText("Questions pour mon analyse", { exact: true }),
-  ).toHaveCount(3);
-  await expect(
-    newsSection.getByText("Qu’est-ce que cette publication m’apprend ?", {
-      exact: true,
-    }),
-  ).toHaveCount(3);
-  await expect(
-    newsSection.getByText(
-      "Quel lien avec mes projets Cisco, Linux ou Bash ?",
-      { exact: true },
-    ),
-  ).toHaveCount(3);
-  await expect(
-    newsSection.getByText(
-      "Quelle application pourrait-on imaginer dans une entreprise ?",
-      { exact: true },
-    ),
-  ).toHaveCount(3);
-  await expect(
-    newsSection.getByRole("link", { name: "Lire la publication officielle" }),
-  ).toHaveCount(3);
+  const sources = page.getByRole("region", { name: "Sources officielles." });
+  const links = sources.getByRole("link");
+  expect(await links.count()).toBeGreaterThanOrEqual(3);
+  for (const link of await links.all()) {
+    const href = await link.getAttribute("href");
+    expect(href).toMatch(/^https:\/\//);
+    await expect(link).toHaveText(href as string);
+  }
+});
 
-  for (const width of [360, 768, 1440]) {
+test("the watch page fits mobile and desktop with reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+
+  for (const width of [360, 390, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
+    await page.goto("/veille-technologique");
     const documentWidth = await page.evaluate(
       () => document.documentElement.scrollWidth,
     );
     expect(documentWidth, `viewport ${width}px`).toBeLessThanOrEqual(width);
+    const titleFits = await page
+      .getByRole("heading", { level: 1 })
+      .evaluate((element) => element.scrollWidth <= element.clientWidth);
+    expect(titleFits, `title at ${width}px`).toBe(true);
   }
-});
-
-test("reduced motion keeps the diagram and all page content available", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/veille-technologique");
-
-  await expect(
-    page.getByRole("heading", { name: "ZERO TRUST." }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "01 Demande" }),
-  ).toBeVisible();
-  const nextStep = page.getByRole("button", { name: "Étape suivante" });
-  await nextStep.evaluate((element) =>
-    element.scrollIntoView({ block: "center", behavior: "instant" }),
-  );
-  await nextStep.focus();
-  await page.keyboard.press("Enter");
-  await expect(
-    page.getByRole("heading", { name: "L’identité est vérifiée." }),
-  ).toBeVisible();
 });

@@ -3,6 +3,7 @@ export type ProjectStatus =
   | "simulation"
   | "working-demo"
   | "operational"
+  | "partial"
   | "unverified";
 
 export interface Profile {
@@ -47,12 +48,83 @@ export interface ProjectCaseStudy {
   workPerformed: string[];
   outcome?: string;
   limitations: string[];
+  /** Technical environment, as label and value pairs. */
+  environment?: [label: string, value: string][];
+  /** Work still to do on an unfinished project. */
+  remaining?: string[];
 }
 
 export interface ProjectImage {
   src: string;
   alt: string;
   caption: string;
+}
+
+export type GalleryStage = "presentation" | "code" | "execution";
+
+/** One capture of a project gallery, as selected in app/data/project-galleries.json. */
+export interface GalleryEntry {
+  /** Public id, kebab-case, unique across all projects. */
+  id: string;
+  /** Legacy capture file name (validated by the owner, never an excluded name). */
+  source: string;
+  stage: GalleryStage;
+  /** French caption, max 320 characters; `code` spans are rendered as code. */
+  caption: string;
+  /** French text alternative, max 160 characters. */
+  alt: string;
+  /** True when the published image comes from a verified masked copy. */
+  masked: boolean;
+}
+
+export interface GallerySelection {
+  version: 1;
+  projects: {
+    slug: string;
+    previewId: string;
+    items: GalleryEntry[];
+  }[];
+}
+
+export interface PublishedMediaVariant {
+  width: number;
+  height: number;
+  src: string;
+  bytes: number;
+  /** Chosen per variant; masked captures are always lossless. */
+  mode: "lossless" | "lossy";
+}
+
+export interface PublishedMedia {
+  /** Dimensions of the largest (full) variant. */
+  width: number;
+  height: number;
+  /** Sorted by width, smallest first. */
+  variants: PublishedMediaVariant[];
+}
+
+export interface PublishedMediaManifest {
+  version: 1;
+  generatedAt: string;
+  media: Record<string, PublishedMedia>;
+}
+
+export interface MediaAuditRecord {
+  id: string;
+  source: string;
+  masked: boolean;
+  src: string;
+  width: number;
+  height: number;
+  bytes: number;
+  mode: "lossless" | "lossy";
+  sha256: string;
+  riffChunks: string[];
+  checks: {
+    metadataFree: true;
+    masksUniform: boolean | null;
+    noUpscale: true;
+  };
 }
 
 export interface Project {
@@ -89,6 +161,7 @@ const projectStatuses: ProjectStatus[] = [
   "simulation",
   "working-demo",
   "operational",
+  "partial",
   "unverified",
 ];
 

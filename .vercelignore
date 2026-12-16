@@ -1,0 +1,6 @@
+# Never upload to Vercel: legacy portfolio sources, local media review work and secrets.
+/ancien-portfolio
+/document-valider
+/docs/galerie-validation
+.env
+.env.*

@@ -1,0 +1,805 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-10T21:03:22.212Z",
+  "exportDate": "2026-12-10T20:26:52.899Z",
+  "excluded": [
+    "bash-1.jpeg",
+    "config-rip2.png",
+    "photo-profil.jpeg",
+    "pp.jpeg",
+    "projet-ia-dns.jpg",
+    "projet-ia-interface.jpg",
+    "projet-ia-permission.jpg",
+    "projet-ia-ping.jpg",
+    "reseau-1.png",
+    "reseau-2.png",
+    "vigilflow-login2.png"
+  ],
+  "totals": {
+    "captures": 35,
+    "files": 41,
+    "sourceBytes": 2382492,
+    "publishedBytes": 977102
+  },
+  "files": [
+    {
+      "id": "mdp-interface",
+      "source": "projet-mdp-interface.png",
+      "masked": false,
+      "src": "/assets/images/projects/password-checker/mdp-interface-960.webp",
+      "width": 960,
+      "height": 464,
+      "bytes": 13826,
+      "mode": "lossy",
+      "sha256": "360a2cd7710a01139e8a9be4dc1278e13a7448e86dc0b7ad1cf00858546b5e96",
+      "riffChunks": [
+        "VP8 "
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "mdp-interface",
+      "source": "projet-mdp-interface.png",
+      "masked": false,
+      "src": "/assets/images/projects/password-checker/mdp-interface-1387.webp",
+      "width": 1387,
+      "height": 671,
+      "bytes": 22524,
+      "mode": "lossless",
+      "sha256": "d5148d29151fdd00c68b1e413ff6c967df126c0c3687775feb457492f2fcf9e4",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "mdp-analyse-code",
+      "source": "projet-mdp-code.png",
+      "masked": false,
+      "src": "/assets/images/projects/password-checker/mdp-analyse-code-717.webp",
+      "width": 717,
+      "height": 388,
+      "bytes": 8072,
+      "mode": "lossless",
+      "sha256": "75c57cb777077bbc07cc5f280ab0017088f46fa990a656b894101330fdb7f982",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "mdp-afficher-code",
+      "source": "projet-mdp-code1.png",
+      "masked": false,
+      "src": "/assets/images/projects/password-checker/mdp-afficher-code-859.webp",
+      "width": 859,
+      "height": 238,
+      "bytes": 5938,
+      "mode": "lossless",
+      "sha256": "eb6f393b5d8a144246540cde7b3bf428fbee0b7a1c2fbceb2a6d0c668b56770d",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "mdp-critere-code",
+      "source": "projet-mdp-code2.png",
+      "masked": false,
+      "src": "/assets/images/projects/password-checker/mdp-critere-code-867.webp",
+      "width": 867,
+      "height": 166,
+      "bytes": 5194,
+      "mode": "lossless",
+      "sha256": "bbfeb11deb7517b5225bc64af2c0d9f754c39d31c3cb34c518419ab21b4a15eb",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "mdp-resultat-tres-faible",
+      "source": "projet-mdp-tresfaible.png",
+      "masked": false,
+      "src": "/assets/images/projects/password-checker/mdp-resultat-tres-faible-1322.webp",
+      "width": 1322,
+      "height": 812,
+      "bytes": 28454,
+      "mode": "lossless",
+      "sha256": "4151af5ef6707ca4ac6cb34a98d1b21380797fd69cacab6431a24ba659cdeb6b",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "mdp-resultat-faible",
+      "source": "projet-mdp-faible.png",
+      "masked": false,
+      "src": "/assets/images/projects/password-checker/mdp-resultat-faible-1142.webp",
+      "width": 1142,
+      "height": 813,
+      "bytes": 27466,
+      "mode": "lossless",
+      "sha256": "a14380261edf00c3e1a0d22d13ee53b936cca92749dd8ebe0bd84e0a9cbb3559",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "mdp-resultat-fort",
+      "source": "projet-mdp-fort.png",
+      "masked": false,
+      "src": "/assets/images/projects/password-checker/mdp-resultat-fort-1144.webp",
+      "width": 1144,
+      "height": 797,
+      "bytes": 27540,
+      "mode": "lossless",
+      "sha256": "b996a0d2b3912e409445cc97a22b9be660a53a65d96b52d3c7a3b48fd3654902",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "mdp-resultat-tres-fort",
+      "source": "projet-mdp-tresfort.png",
+      "masked": false,
+      "src": "/assets/images/projects/password-checker/mdp-resultat-tres-fort-1149.webp",
+      "width": 1149,
+      "height": 795,
+      "bytes": 26956,
+      "mode": "lossless",
+      "sha256": "680be8eed95ef7e45465f0135a579e14be71e9c8065c25794e60870a99909f28",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "cisco-topologie",
+      "source": "topologie-cisco.png",
+      "masked": false,
+      "src": "/assets/images/projects/cisco-rip/cisco-topologie-960.webp",
+      "width": 960,
+      "height": 360,
+      "bytes": 13212,
+      "mode": "lossy",
+      "sha256": "6ccce4f574dfa04bc921abf64c29310982acd59eb86108c98fedce82c10099b2",
+      "riffChunks": [
+        "VP8 "
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "cisco-topologie",
+      "source": "topologie-cisco.png",
+      "masked": false,
+      "src": "/assets/images/projects/cisco-rip/cisco-topologie-1600.webp",
+      "width": 1600,
+      "height": 599,
+      "bytes": 25132,
+      "mode": "lossy",
+      "sha256": "0bd32323dbc93ff9317dec6c7f9c3bb512f2172cc288060f12433220810783bb",
+      "riffChunks": [
+        "VP8 "
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "cisco-router0-config",
+      "source": "config-rip.png",
+      "masked": false,
+      "src": "/assets/images/projects/cisco-rip/cisco-router0-config-931.webp",
+      "width": 931,
+      "height": 851,
+      "bytes": 10940,
+      "mode": "lossless",
+      "sha256": "60fc8b00ffa095eedd22b4936f3554ec12f0ad5f5b685d5ba643acad0b812f5e",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "cisco-router3-config",
+      "source": "config-rip3.png",
+      "masked": false,
+      "src": "/assets/images/projects/cisco-rip/cisco-router3-config-966.webp",
+      "width": 966,
+      "height": 890,
+      "bytes": 10164,
+      "mode": "lossless",
+      "sha256": "12d0355537f08c46b592eca6c49b849eed77e2be4855b42f0cf34048143b6ae0",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "cisco-ping-pc1",
+      "source": "ping-cisco.png",
+      "masked": false,
+      "src": "/assets/images/projects/cisco-rip/cisco-ping-pc1-674.webp",
+      "width": 674,
+      "height": 802,
+      "bytes": 9306,
+      "mode": "lossless",
+      "sha256": "b604f46ea51b7a7275df0d820b65d2c4a0f6aef8acbd3a9df23071f327b1d8ac",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "assistant-interface",
+      "source": "assistant-accueil.png",
+      "masked": false,
+      "src": "/assets/images/projects/system-network-diagnostic/assistant-interface-1160.webp",
+      "width": 1160,
+      "height": 693,
+      "bytes": 27408,
+      "mode": "lossless",
+      "sha256": "7f838ffb3eec814be3e6f2c959c2561bb20d7a964a2fa6755eda9ea38fa99da4",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "assistant-analyser-code",
+      "source": "projet-ia-function-JS.jpg",
+      "masked": false,
+      "src": "/assets/images/projects/system-network-diagnostic/assistant-analyser-code-947.webp",
+      "width": 947,
+      "height": 229,
+      "bytes": 15310,
+      "mode": "lossless",
+      "sha256": "34d87d1bf176b9a83b30f5393bdb6a4ce2ca7c8af5c3f8b7f372e776edd20603",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "assistant-regle-ping-code",
+      "source": "projet-ia-ping-JS.jpg",
+      "masked": false,
+      "src": "/assets/images/projects/system-network-diagnostic/assistant-regle-ping-code-1095.webp",
+      "width": 1095,
+      "height": 360,
+      "bytes": 14204,
+      "mode": "lossless",
+      "sha256": "9bc00481f703aa4e61bd6a8e4997836d199595a04ef0dad17b4d46624e489fa6",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "assistant-regle-dns-code",
+      "source": "projet-ia-dns-JS.jpg",
+      "masked": false,
+      "src": "/assets/images/projects/system-network-diagnostic/assistant-regle-dns-code-1257.webp",
+      "width": 1257,
+      "height": 356,
+      "bytes": 17920,
+      "mode": "lossless",
+      "sha256": "26796993213bcfce47e7fc7c7ac50f09725d5653dea456a61569a8ff69372d4b",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "assistant-resultat",
+      "source": "assistant-resultat.png",
+      "masked": false,
+      "src": "/assets/images/projects/system-network-diagnostic/assistant-resultat-949.webp",
+      "width": 949,
+      "height": 676,
+      "bytes": 20286,
+      "mode": "lossless",
+      "sha256": "3291fa7a6812a2d953ff32fa1b6d19bd78e4318d770a2f9ddca4efcbb73388da",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "surveillance-code",
+      "source": "projet-surveillance-code.png",
+      "masked": false,
+      "src": "/assets/images/projects/network-monitor/surveillance-code-922.webp",
+      "width": 922,
+      "height": 818,
+      "bytes": 12904,
+      "mode": "lossless",
+      "sha256": "b3b264a3d8226df23e0e2faa084f9011ef9017db0a3a79d53fcafdedb2b4d0fb",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "surveillance-execution",
+      "source": "projet-surveillance-resultat.png",
+      "masked": true,
+      "src": "/assets/images/projects/network-monitor/surveillance-execution-850.webp",
+      "width": 850,
+      "height": 411,
+      "bytes": 6426,
+      "mode": "lossless",
+      "sha256": "da2d1bd89a0fe77a7e58640b91c8adc5deb3d5174c5554e7faffe49a42660f6a",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": true,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "diagnostic-code",
+      "source": "projet-linux-Diag-code.png",
+      "masked": false,
+      "src": "/assets/images/projects/linux-diagnostic/diagnostic-code-521.webp",
+      "width": 521,
+      "height": 834,
+      "bytes": 8732,
+      "mode": "lossless",
+      "sha256": "d0435fa1edc04a778e1907f6afc1f94c7b7bb69272299d4006d1532bbd87e8e2",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "diagnostic-execution-reseau",
+      "source": "projet-linux-test.png",
+      "masked": true,
+      "src": "/assets/images/projects/linux-diagnostic/diagnostic-execution-reseau-1067.webp",
+      "width": 1067,
+      "height": 616,
+      "bytes": 13974,
+      "mode": "lossless",
+      "sha256": "eab9bb0b359411465b30fbc6fa570ab67fffaeff5577c5efff57521cb07409ed",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": true,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "diagnostic-execution-disque-ram",
+      "source": "projet-linux-test1.png",
+      "masked": false,
+      "src": "/assets/images/projects/linux-diagnostic/diagnostic-execution-disque-ram-1254.webp",
+      "width": 1254,
+      "height": 759,
+      "bytes": 17452,
+      "mode": "lossless",
+      "sha256": "22fe0f683579372b5f092728f51c10041fa80e2eec40f7f0144e999867c00c32",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "diagnostic-execution-processus",
+      "source": "projet-linux-test2.png",
+      "masked": true,
+      "src": "/assets/images/projects/linux-diagnostic/diagnostic-execution-processus-960.webp",
+      "width": 960,
+      "height": 158,
+      "bytes": 28190,
+      "mode": "lossless",
+      "sha256": "30b33804b2e76c1e4cb59b60789ee19ca681db1d8b2fd6954bf633f2e2e94bb6",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": true,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "diagnostic-execution-processus",
+      "source": "projet-linux-test2.png",
+      "masked": true,
+      "src": "/assets/images/projects/linux-diagnostic/diagnostic-execution-processus-1600.webp",
+      "width": 1600,
+      "height": 264,
+      "bytes": 48526,
+      "mode": "lossless",
+      "sha256": "7a7d88934ee0710f42174241fb02e60f55c8e84b07550fb17c3595f1d3f811f5",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": true,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "vigilflow-connexion",
+      "source": "vigilflow-login.png",
+      "masked": false,
+      "src": "/assets/images/projects/vigilflow/vigilflow-connexion-837.webp",
+      "width": 837,
+      "height": 696,
+      "bytes": 15010,
+      "mode": "lossy",
+      "sha256": "3852599e8b793355a2d43022ba47b3bcc858ceb31a04cb20b6d3303c9ee2c94b",
+      "riffChunks": [
+        "VP8 "
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "vigilflow-tableau-de-bord",
+      "source": "vigilflow-dashboard.png",
+      "masked": true,
+      "src": "/assets/images/projects/vigilflow/vigilflow-tableau-de-bord-960.webp",
+      "width": 960,
+      "height": 431,
+      "bytes": 57000,
+      "mode": "lossless",
+      "sha256": "fc258c825402b2513e1f2d53bd0f2bff0900bc7d86c0191c8ac44d23d02410cf",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": true,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "vigilflow-tableau-de-bord",
+      "source": "vigilflow-dashboard.png",
+      "masked": true,
+      "src": "/assets/images/projects/vigilflow/vigilflow-tableau-de-bord-1600.webp",
+      "width": 1600,
+      "height": 719,
+      "bytes": 117600,
+      "mode": "lossless",
+      "sha256": "d6c7f021f50413f5a0e924a4ea5e9e5c7777d8fb1efb89257eae0c65841b01df",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": true,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "vigilflow-ajout-machine",
+      "source": "vigilflow-ajout-machine.png",
+      "masked": true,
+      "src": "/assets/images/projects/vigilflow/vigilflow-ajout-machine-960.webp",
+      "width": 960,
+      "height": 337,
+      "bytes": 49644,
+      "mode": "lossless",
+      "sha256": "8049eaf2ef488c9a85e87c72605b91518db4234383f09641ccb7baeef62eedd9",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": true,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "vigilflow-ajout-machine",
+      "source": "vigilflow-ajout-machine.png",
+      "masked": true,
+      "src": "/assets/images/projects/vigilflow/vigilflow-ajout-machine-1600.webp",
+      "width": 1600,
+      "height": 562,
+      "bytes": 104858,
+      "mode": "lossless",
+      "sha256": "5f53296570014b306cdc89b1606247058a4fb82ec2917f9ba1fdbc7129689505",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": true,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "vigilflow-graphique",
+      "source": "vigilflow-graphique.png",
+      "masked": false,
+      "src": "/assets/images/projects/vigilflow/vigilflow-graphique-960.webp",
+      "width": 960,
+      "height": 521,
+      "bytes": 19434,
+      "mode": "lossy",
+      "sha256": "3ca664d14dc37e00dbc088ebe76aecfdbd20b607d897781819edcbb8529e2f15",
+      "riffChunks": [
+        "VP8 "
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "vigilflow-graphique",
+      "source": "vigilflow-graphique.png",
+      "masked": false,
+      "src": "/assets/images/projects/vigilflow/vigilflow-graphique-1580.webp",
+      "width": 1580,
+      "height": 858,
+      "bytes": 48658,
+      "mode": "lossless",
+      "sha256": "2905781eff77174c138607ae7afafc1e80d1f6c60a9206966d109a46db38647a",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "vigilflow-equipements",
+      "source": "vigilflow-tableau.png",
+      "masked": false,
+      "src": "/assets/images/projects/vigilflow/vigilflow-equipements-1478.webp",
+      "width": 1478,
+      "height": 743,
+      "bytes": 29528,
+      "mode": "lossless",
+      "sha256": "c87ef0763cc6dba11bf3db96b87a2ced5485a716d3b4667efe53e6bd410f863c",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "bash-creation-code",
+      "source": "bash-script.png",
+      "masked": false,
+      "src": "/assets/images/projects/bash-user-manager/bash-creation-code-1188.webp",
+      "width": 1188,
+      "height": 861,
+      "bytes": 14718,
+      "mode": "lossless",
+      "sha256": "0d4c205daf14e58c5cbad121ea62be177799971ef7764695f57097079ecd9149",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "bash-suppression-liste-code",
+      "source": "bash-script2.png",
+      "masked": false,
+      "src": "/assets/images/projects/bash-user-manager/bash-suppression-liste-code-1179.webp",
+      "width": 1179,
+      "height": 626,
+      "bytes": 13904,
+      "mode": "lossless",
+      "sha256": "48d03248cf0f1deb48144470f9f9685451ac355ec96a21ce038891ef5ae7461e",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "bash-menu-code",
+      "source": "bash-script3.png",
+      "masked": false,
+      "src": "/assets/images/projects/bash-user-manager/bash-menu-code-976.webp",
+      "width": 976,
+      "height": 746,
+      "bytes": 11154,
+      "mode": "lossless",
+      "sha256": "8a87675778c09a3b9192fdcca43ddf15a3f383e020b7053fb426fe73e2b40f2e",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": null,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "bash-creation-execution",
+      "source": "linux-crea.png",
+      "masked": true,
+      "src": "/assets/images/projects/bash-user-manager/bash-creation-execution-937.webp",
+      "width": 937,
+      "height": 890,
+      "bytes": 10416,
+      "mode": "lossless",
+      "sha256": "0770d95ffc9e44c942b970a4d7a7b80ee4775ad5eba754bbdc329d6527b29e03",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": true,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "bash-suppression-execution",
+      "source": "linux-sup.png",
+      "masked": true,
+      "src": "/assets/images/projects/bash-user-manager/bash-suppression-execution-692.webp",
+      "width": 692,
+      "height": 858,
+      "bytes": 8170,
+      "mode": "lossless",
+      "sha256": "bca4bcc7d8e438670cbf63714c6796b72895e3dd88988e6eb896248cdb6aff2c",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": true,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "bash-liste-execution",
+      "source": "linux-liste.png",
+      "masked": true,
+      "src": "/assets/images/projects/bash-user-manager/bash-liste-execution-669.webp",
+      "width": 669,
+      "height": 544,
+      "bytes": 5912,
+      "mode": "lossless",
+      "sha256": "0a3b1173ac736e3d186ca8d39c2ea0fe60f3007cf95e3bb9886c66f026d31de2",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": true,
+        "noUpscale": true
+      }
+    },
+    {
+      "id": "bash-sortie-execution",
+      "source": "linux-quit.png",
+      "masked": true,
+      "src": "/assets/images/projects/bash-user-manager/bash-sortie-execution-683.webp",
+      "width": 683,
+      "height": 344,
+      "bytes": 5040,
+      "mode": "lossless",
+      "sha256": "bf07c3bbf0638e084826a92b0707911a38f4ebd58a27adcdd1edf48ff3427cb5",
+      "riffChunks": [
+        "VP8L"
+      ],
+      "checks": {
+        "metadataFree": true,
+        "masksUniform": true,
+        "noUpscale": true
+      }
+    }
+  ]
+}

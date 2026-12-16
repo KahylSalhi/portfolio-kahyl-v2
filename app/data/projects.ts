@@ -1,38 +1,106 @@
 import type { Project } from "./types";
 
+/*
+ * Project content. Every statement is backed by a published capture (see
+ * specs/002-direction-artistique/contracts/gallery-content.md §3) or by the previous
+ * portfolio description, and says so when a detail is still to confirm.
+ * `caseStudy.limitations` and `limitations` share the same list: the case study shows it once.
+ */
+
+const passwordLimits = [
+  "Le score compte des critères de composition ; il ne mesure ni l'entropie, ni la présence du mot de passe dans une liste de fuites.",
+  "Dates et rôle individuel non documentés.",
+];
+
+const ciscoLimits = [
+  "Simulation pédagogique ; aucun déploiement réel n'est établi.",
+  "La configuration de Router2 n'a pas été capturée.",
+  "Le fichier de simulation Packet Tracer d'origine n'a pas été retrouvé.",
+  "La contribution individuelle reste à confirmer.",
+];
+
+const assistantLimits = [
+  "Prototype à règles, et non une IA générative : chaque réponse est écrite à l'avance.",
+  "Le code présenté provient du premier prototype ; la version actuelle utilise d'autres mots-clés et un autre format de réponse.",
+  "Les conseils et la contribution individuelle ne sont pas validés indépendamment.",
+];
+
+const monitorLimits = [
+  "Une seule requête par cible : une réponse perdue suffit à afficher INJOIGNABLE.",
+  "Cibles écrites dans le script ; ni planification, ni historique, ni alerte.",
+  "Une exécution capturée ; le fichier source n'a pas été retrouvé en dehors des captures.",
+];
+
+const diagnosticLimits = [
+  "Le script affiche les sorties brutes des commandes, sans seuil ni interprétation.",
+  "Les volumes et interfaces affichés sont ceux de l'environnement WSL2.",
+  "Nom de la machine et adresses propres à la machine masqués dans les captures.",
+  "Le fichier source n'a pas été retrouvé en dehors des captures.",
+];
+
+const vigilflowLimits = [
+  "Les états des équipements sont simulés ; aucun test réseau réel n'est effectué.",
+  "Connexion locale de démonstration, sans authentification serveur.",
+  "Dans les données de démonstration, l'équipement « PC1 » est typé « Imprimante » ; la capture d'origine est conservée telle quelle.",
+  "Aucun déploiement comme service de supervision n'est établi.",
+];
+
+const bashLimits = [
+  "Les actions demandent les droits sudo.",
+  "Aucune validation du format du nom saisi n'apparaît dans le code capturé.",
+  "Le filtre UID ≥ 1000 affiche aussi le compte système nobody.",
+  "Noms des comptes de test et nom de la machine masqués dans les captures.",
+  "Le fichier source n'a pas été retrouvé en dehors des captures.",
+  "Une seule entrée est présentée : la carte « scripts Bash pour automatisation » de l'ancien portfolio renvoie à cette page, et l'existence d'une réalisation distincte n'est pas établie.",
+];
+
+const biovisionLimits = [
+  "Sept étendues DHCP sont créées, mais une seule est validée par les tests.",
+  "Le WAN de pfSense était déconnecté pendant les tests : l'accès à Internet n'a pas été testé.",
+  "Certaines règles pfSense et affectations de groupes ne sont pas entièrement validées.",
+  "Environnement de préparation virtualisé, et non une infrastructure en production.",
+  "Aucune capture n'est publiée : la fiche repose sur la description de la réalisation.",
+];
+
 export const projects: Project[] = [
   {
     slug: "password-checker",
     title: "Testeur de mot de passe",
     summary:
-      "Démonstration web qui vérifie cinq critères simples de composition.",
+      "Démonstration web qui vérifie cinq critères de composition et traduit le score en cinq niveaux.",
     statusLabel: "Démonstration pédagogique",
     caseStudy: {
       context:
-        "Une interface web examine un mot de passe saisi selon cinq critères de composition.",
+        "Une page web au style terminal analyse un mot de passe saisi dans un champ masqué.",
       objectives: [
-        "Afficher en direct la présence de critères de composition simples.",
-        "Présenter un résultat pédagogique dans une interface web.",
+        "Afficher en direct les critères de composition remplis ou manquants.",
+        "Rendre le résultat lisible par un niveau et une couleur.",
       ],
       workPerformed: [
-        "La logique recensée vérifie la longueur, les majuscules, les minuscules, les chiffres et les caractères spéciaux.",
-        "Une interface HTML, CSS et JavaScript présente les critères et un indicateur.",
+        "analyser() vérifie par expressions régulières cinq critères : au moins 12 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.",
+        "Le nombre de critères remplis devient un score sur 5, associé par afficher() à un niveau, de « Très faible » à « Très fort », et à une couleur.",
+        "critere() affiche chaque critère avec ✓ en vert ou ✗ en rouge.",
       ],
       outcome:
         "La démonstration illustre des contrôles de composition ; elle ne constitue pas une évaluation complète de la sécurité d'un mot de passe.",
-      limitations: [
-        "Le score ne prend pas en compte tous les aspects de la robustesse d'un mot de passe.",
-        "Aucune mesure de résultat ni contribution individuelle n'est documentée dans l'audit.",
-      ],
+      limitations: passwordLimits,
     },
     technologies: ["HTML", "CSS", "JavaScript"],
     status: "working-demo",
-    results: ["Cinq critères de composition sont affichés par l'interface."],
-    limitations: [
-      "Indicateur pédagogique uniquement, pas un audit complet de sécurité.",
-      "Dates et rôle individuel non documentés.",
+    results: [
+      "Les captures montrent les niveaux Très faible (1/5), Faible (2/5), Fort (4/5) et Très fort (5/5) selon les critères remplis.",
     ],
-    mediaIds: ["password-checker-code"],
+    limitations: passwordLimits,
+    mediaIds: [
+      "mdp-interface",
+      "mdp-analyse-code",
+      "mdp-afficher-code",
+      "mdp-critere-code",
+      "mdp-resultat-tres-faible",
+      "mdp-resultat-faible",
+      "mdp-resultat-fort",
+      "mdp-resultat-tres-fort",
+    ],
     relatedProjectSlugs: [],
     contentStatus: "draft",
     media: [
@@ -40,7 +108,7 @@ export const projects: Project[] = [
         src: "/assets/images/projects/password-checker-code.png",
         alt: "Extrait JavaScript vérifiant cinq critères de composition.",
         caption:
-          "Extrait du script : cinq critères simples alimentent l'indicateur pédagogique.",
+          "Extrait du script : cinq critères alimentent un score sur 5 et son niveau.",
       },
     ],
   },
@@ -48,32 +116,38 @@ export const projects: Project[] = [
     slug: "cisco-rip",
     title: "Infrastructure Cisco — RIP",
     summary:
-      "Simulation de routage dynamique présentée autour de RIP v2 dans Packet Tracer.",
+      "Simulation Packet Tracer de routage dynamique RIP v2 entre trois routeurs Cisco 2911.",
     statusLabel: "Simulation",
     caseStudy: {
       context:
-        "L'ancien portfolio décrit un exercice de routage sous Cisco Packet Tracer.",
+        "Exercice de routage dynamique réalisé dans Cisco Packet Tracer : trois réseaux locaux reliés par des liaisons série.",
       objectives: [
-        "Présenter une topologie de plusieurs routeurs et réseaux.",
-        "Illustrer la configuration annoncée de RIP v2 et des tests de connectivité.",
+        "Faire échanger leurs routes à plusieurs routeurs avec RIP version 2.",
+        "Vérifier la connectivité entre réseaux distants par des tests ping.",
       ],
       workPerformed: [
-        "Une capture de topologie et des pages de configuration sont recensées dans l'audit.",
-        "Les pages historiques décrivent des commandes Cisco IOS et des tests par ping.",
+        "Topologie de trois routeurs Cisco 2911 reliés par des liaisons série, avec un PC sur le réseau local de chaque routeur.",
+        "Configuration en CLI IOS de Router0 et de Router3 : adresses des interfaces, clock rate 64000 sur une interface série de chaque routeur, RIP version 2 et no auto-summary.",
+        "Correction d'une commande mal saisie (« no shurdown »), refusée par IOS puis ressaisie.",
+        "Tests ping depuis PC1 vers deux réseaux distants.",
       ],
-      limitations: [
-        "Simulation pédagogique ; aucun déploiement réel n'est établi.",
-        "Le fichier Packet Tracer source et les configurations complètes restent à confirmer.",
-      ],
+      outcome:
+        "PC1 joint les deux réseaux distants testés ; les tables de routage n'ont pas été capturées.",
+      limitations: ciscoLimits,
     },
     technologies: ["Cisco Packet Tracer", "Cisco IOS", "RIP v2"],
     status: "simulation",
-    results: ["Une capture de topologie est disponible dans l'ancien portfolio."],
-    limitations: [
-      "Aucun fichier de simulation d'origine n'a été recensé.",
-      "Les résultats complets et la contribution individuelle ne sont pas vérifiés.",
+    results: [
+      "PC1 joint 192.168.2.10 (TTL 125) et 192.168.3.10 (TTL 126) ; pour chaque test, la première requête expire et les trois suivantes reçoivent une réponse.",
+      "Les deux configurations capturées activent RIP version 2 avec no auto-summary.",
     ],
-    mediaIds: ["cisco-topology"],
+    limitations: ciscoLimits,
+    mediaIds: [
+      "cisco-topologie",
+      "cisco-router0-config",
+      "cisco-router3-config",
+      "cisco-ping-pc1",
+    ],
     relatedProjectSlugs: [],
     contentStatus: "draft",
     media: [
@@ -81,7 +155,7 @@ export const projects: Project[] = [
         src: "/assets/images/projects/cisco-topology.png",
         alt: "Topologie Cisco Packet Tracer reliant des postes et des routeurs.",
         caption:
-          "Topologie présentée dans le portfolio précédent ; la simulation d'origine reste à confirmer.",
+          "Topologie Packet Tracer : trois routeurs Cisco 2911 et un PC par réseau local.",
       },
     ],
   },
@@ -93,30 +167,33 @@ export const projects: Project[] = [
     statusLabel: "Prototype à règles",
     caseStudy: {
       context:
-        "Une page web reçoit une description de problème et affiche des réponses préparées.",
+        "Une page web reçoit une description de problème et affiche des commandes et des pistes préparées.",
       objectives: [
         "Illustrer des pistes de diagnostic système et réseau à partir de mots-clés.",
       ],
       workPerformed: [
-        "Les pages et scripts recensés présentent une logique conditionnelle et des réponses prédéfinies.",
+        "Deux versions de l'interface : un premier prototype, dont proviennent les captures de code, puis la version actuelle au style terminal.",
+        "Dans le premier prototype, analyser() lit la question en minuscules puis applique des règles par mot-clé, dont une règle « ping » et une règle DNS.",
+        "Les règles capturées proposent des commandes à lancer : ping 8.8.8.8, ip addr et ip route pour la règle « ping » ; nslookup google.com, ping google.com et ping 8.8.8.8 pour la règle DNS.",
         "Les thèmes annoncés incluent le réseau, le DNS, les permissions, SSH, le pare-feu, DHCP, Bash, IP et les services.",
       ],
-      limitations: [
-        "Le code repéré n'utilise pas de modèle d'intelligence artificielle générative.",
-        "Les conseils doivent être relus avant réutilisation comme documentation technique.",
-        "Aucun résultat mesuré ni déploiement n'est documenté.",
-      ],
+      outcome:
+        "Pour un problème de connectivité, la version actuelle affiche une catégorie, cinq commandes commentées et quatre pistes dans l'ordre.",
+      limitations: assistantLimits,
     },
     technologies: ["HTML", "CSS", "JavaScript"],
     status: "prototype",
     results: [
-      "Des réponses statiques sont associées à des mots-clés recensés.",
+      "Des réponses prédéfinies sont associées à des mots-clés, avec des commandes et des pistes de diagnostic.",
     ],
-    limitations: [
-      "Prototype à règles, et non une IA générative.",
-      "Les conseils et la contribution individuelle ne sont pas validés indépendamment.",
+    limitations: assistantLimits,
+    mediaIds: [
+      "assistant-interface",
+      "assistant-analyser-code",
+      "assistant-regle-ping-code",
+      "assistant-regle-dns-code",
+      "assistant-resultat",
     ],
-    mediaIds: [],
     relatedProjectSlugs: [],
     contentStatus: "draft",
   },
@@ -124,32 +201,28 @@ export const projects: Project[] = [
     slug: "network-monitor",
     title: "Script de surveillance réseau",
     summary:
-      "Script Bash présenté comme testant la disponibilité d'hôtes avec ping.",
-    statusLabel: "Détails à confirmer",
+      "Script Bash qui teste par ping une liste d'hôtes et affiche un état coloré pour chacun.",
+    statusLabel: "Démonstration réalisée",
     caseStudy: {
       context:
-        "L'ancien portfolio décrit un script qui teste la disponibilité de plusieurs hôtes.",
-      objectives: [
-        "Illustrer un contrôle de disponibilité à partir de résultats de ping.",
-      ],
+        "Script écrit dans nano et exécuté dans un terminal Linux, dans le cadre de la formation.",
+      objectives: ["Vérifier rapidement si plusieurs hôtes répondent au ping."],
       workPerformed: [
-        "Une capture de code et une capture de résultat figurent dans l'inventaire de l'audit.",
-        "La description historique mentionne des états colorés selon le résultat du test.",
+        "Liste de quatre cibles dans un tableau Bash : deux résolveurs DNS publics, l'adresse privée 192.168.1.1 et un nom de domaine.",
+        "Une requête ping par cible, sortie masquée, puis lecture du code de retour.",
+        "Affichage ACTIVE en vert ou INJOIGNABLE en rouge avec des séquences de couleur ANSI.",
       ],
-      limitations: [
-        "Le fichier source n'a pas été recensé.",
-        "Les cibles de la capture ne sont pas reproduites ici afin d'éviter de publier des détails réseau.",
-        "Le fonctionnement actuel et le contexte d'exécution restent à confirmer.",
-      ],
+      outcome:
+        "Lors de l'exécution capturée, trois cibles répondent et 192.168.1.1 est injoignable depuis cet environnement.",
+      limitations: monitorLimits,
     },
     technologies: ["Bash", "ping"],
-    status: "unverified",
-    results: ["L'audit recense des captures de code et de résultat."],
-    limitations: [
-      "Script source non recensé ; état de fonctionnement à confirmer.",
-      "Aucun réseau réel ou service de supervision n'est revendiqué.",
+    status: "working-demo",
+    results: [
+      "8.8.8.8, 1.1.1.1 et google.com sont affichés ACTIVE ; 192.168.1.1 est affiché INJOIGNABLE.",
     ],
-    mediaIds: [],
+    limitations: monitorLimits,
+    mediaIds: ["surveillance-code", "surveillance-execution"],
     relatedProjectSlugs: [],
     contentStatus: "draft",
   },
@@ -157,31 +230,33 @@ export const projects: Project[] = [
     slug: "linux-diagnostic",
     title: "Script de diagnostic Linux",
     summary:
-      "Script Bash sous WSL présenté comme regroupant plusieurs informations système.",
-    statusLabel: "Détails à confirmer",
+      "Script Bash qui rassemble le nom de la machine, les adresses IP, un test de connectivité, le disque, la mémoire et les premiers processus.",
+    statusLabel: "Démonstration réalisée",
     caseStudy: {
-      context:
-        "L'ancien portfolio présente un script de diagnostic système exécuté sous WSL.",
+      context: "Script écrit dans nano et exécuté sous WSL2.",
       objectives: [
         "Rassembler des informations système utiles à une première observation.",
       ],
       workPerformed: [
-        "La description historique cite le nom de la machine, les adresses IP, la connectivité, le disque, la mémoire et les processus.",
-        "Des captures de code et d'exécution sont référencées dans l'audit, mais ne sont pas publiées ici car elles exposent des détails d'environnement.",
+        "Six blocs successifs, chacun précédé d'un titre : hostname, ip a filtré sur inet, ping -c 2 8.8.8.8, df -h, free -h et ps aux limité à cinq lignes.",
+        "Exécution complète, de l'en-tête jusqu'au message de fin.",
       ],
-      limitations: [
-        "Le script source n'a pas été recensé.",
-        "L'environnement et les résultats montrés dans les anciennes captures ne sont pas vérifiés.",
-      ],
+      outcome:
+        "L'exécution capturée affiche les six blocs ; le ping vers 8.8.8.8 reçoit deux réponses sur deux.",
+      limitations: diagnosticLimits,
     },
     technologies: ["Bash", "WSL"],
-    status: "unverified",
-    results: ["Les fonctions citées proviennent de la description historique."],
-    limitations: [
-      "Script source et fonctionnement actuel à confirmer.",
-      "Les détails personnels et adresses réseau des captures ne sont pas republiés.",
+    status: "working-demo",
+    results: [
+      "Les six informations sont affichées dans l'ordre, avec deux réponses sur deux au ping vers 8.8.8.8.",
     ],
-    mediaIds: [],
+    limitations: diagnosticLimits,
+    mediaIds: [
+      "diagnostic-code",
+      "diagnostic-execution-reseau",
+      "diagnostic-execution-disque-ram",
+      "diagnostic-execution-processus",
+    ],
     relatedProjectSlugs: [],
     contentStatus: "draft",
   },
@@ -198,25 +273,28 @@ export const projects: Project[] = [
         "Illustrer une interface de suivi d'équipements et d'incidents.",
       ],
       workPerformed: [
-        "L'audit recense des équipements, filtres, compteurs, graphique, incidents et données conservées localement.",
-        "Les pages de démonstration montrent des écrans de tableau de bord et de graphique.",
+        "Écran de connexion local, puis tableau de bord à quatre compteurs : machines surveillées, en ligne, hors ligne et alertes critiques.",
+        "Formulaire d'ajout d'une machine avec nom, adresse IP et type d'équipement.",
+        "Graphique « État de l'infrastructure » et notification d'anomalie.",
+        "Liste des équipements simulés (adresse IP, type, dernier test, statut) et incidents récents, conservés localement dans le navigateur.",
       ],
-      limitations: [
-        "Les états des équipements et tests sont simulés ; aucun test réseau réel n'est effectué.",
-        "La connexion de démonstration n'est pas une authentification serveur.",
-        "Aucun déploiement comme service de supervision n'est établi.",
-      ],
+      outcome:
+        "Le prototype présente des états et des graphiques de démonstration dans le navigateur.",
+      limitations: vigilflowLimits,
     },
     technologies: ["HTML", "CSS", "JavaScript", "localStorage"],
     status: "prototype",
     results: [
-      "Le prototype présente des états et graphiques de démonstration dans le navigateur.",
+      "Le tableau de bord capturé affiche 5 machines surveillées, 4 en ligne, 1 hors ligne et 0 alerte critique.",
     ],
-    limitations: [
-      "Aucun agent ou test réseau réel.",
-      "Connexion locale de démonstration, sans authentification serveur.",
+    limitations: vigilflowLimits,
+    mediaIds: [
+      "vigilflow-connexion",
+      "vigilflow-tableau-de-bord",
+      "vigilflow-ajout-machine",
+      "vigilflow-graphique",
+      "vigilflow-equipements",
     ],
-    mediaIds: ["vigilflow-chart"],
     relatedProjectSlugs: [],
     contentStatus: "draft",
     media: [
@@ -232,32 +310,39 @@ export const projects: Project[] = [
     slug: "bash-user-manager",
     title: "Automatisation Bash et gestionnaire d’utilisateurs",
     summary:
-      "Entrée du portfolio historique consacrée à un menu Bash de gestion d'utilisateurs Linux.",
-    statusLabel: "Détails à confirmer",
+      "Menu Bash qui crée, supprime et liste des comptes utilisateurs Linux, avec un contrôle d'existence avant chaque action.",
+    statusLabel: "Démonstration réalisée",
     caseStudy: {
       context:
-        "Une page historique décrit un menu Bash sous Ubuntu pour des opérations de gestion d'utilisateurs.",
+        "Script gestion-users.sh, exécuté dans un terminal Linux, pour les opérations courantes sur les comptes.",
       objectives: [
         "Présenter des actions de création, suppression et liste d'utilisateurs.",
       ],
       workPerformed: [
-        "Des captures d'écran de code et d'exécution sont répertoriées dans l'audit.",
-        "La description historique mentionne des vérifications d'erreurs.",
+        "Fonctions creer_utilisateur, supprimer_utilisateur et lister_utilisateurs appelées depuis un menu while/case à quatre choix.",
+        "Vérification de l'existence du compte avec id avant sudo useradd -m ou sudo userdel -r.",
+        "Liste des comptes d'UID supérieur ou égal à 1000, lus dans /etc/passwd avec awk.",
+        "Messages de succès et d'erreur colorés, pause entre deux actions.",
       ],
-      limitations: [
-        "Le script source n'a pas été recensé.",
-        "L'audit indique que la carte « scripts Bash pour automatisation » renvoie à cette page ; l'existence d'une réalisation distincte n'est pas établie.",
-        "Les captures d'exécution exposent des noms d'utilisateur et ne sont donc pas republiées.",
-      ],
+      outcome:
+        "Les captures montrent une création réussie, le refus d'un compte existant, une suppression réussie, l'erreur sur un compte absent, la liste des comptes et la sortie du menu.",
+      limitations: bashLimits,
     },
     technologies: ["Bash", "Ubuntu"],
-    status: "unverified",
-    results: ["Les fonctionnalités décrites proviennent des pages historiques."],
-    limitations: [
-      "Script source, protections et fonctionnement actuel à confirmer.",
-      "Une seule entrée est présentée ; aucun travail distinct n'est affirmé.",
+    status: "working-demo",
+    results: [
+      "Chaque action du menu est capturée avec son cas de succès et son cas d'erreur.",
     ],
-    mediaIds: ["bash-user-manager-code"],
+    limitations: bashLimits,
+    mediaIds: [
+      "bash-creation-code",
+      "bash-suppression-liste-code",
+      "bash-menu-code",
+      "bash-creation-execution",
+      "bash-suppression-execution",
+      "bash-liste-execution",
+      "bash-sortie-execution",
+    ],
     relatedProjectSlugs: [],
     contentStatus: "draft",
     media: [
@@ -265,9 +350,71 @@ export const projects: Project[] = [
         src: "/assets/images/projects/bash-user-manager-code.png",
         alt: "Extrait de Bash illustrant la création d'un utilisateur avec une variable.",
         caption:
-          "Extrait de code sans les captures d'exécution qui contiennent des noms d'utilisateur.",
+          "Extrait de code : création d'un compte après vérification de son existence.",
       },
     ],
+  },
+  {
+    slug: "biovision",
+    title: "BioVision — Déploiement d'une infrastructure réseau virtualisée",
+    summary:
+      "Préparation au BTS blanc sous VMware : domaine Active Directory, DNS, DHCP, poste Windows 11 et pare-feu pfSense.",
+    statusLabel: "Partiellement réalisé",
+    caseStudy: {
+      context:
+        "Projet réalisé pour la préparation au BTS blanc : monter sous VMware une infrastructure réseau virtualisée autour du domaine Active Directory BioVision.com.",
+      objectives: [
+        "Déployer un domaine Active Directory avec ses services DNS et DHCP.",
+        "Raccorder un poste Windows 11 au domaine et y authentifier un utilisateur.",
+        "Placer un pare-feu pfSense sur le réseau.",
+        "Segmenter le réseau en VLAN avec routage inter-VLAN, relais DHCP et DNS secondaire.",
+      ],
+      environment: [
+        ["Virtualisation", "VMware, réseau VMnet1 en 172.20.0.0/24"],
+        ["Serveur", "SrvBio, Windows Server 2025, 172.20.0.10"],
+        ["Poste client", "PC-ADMIN01, Windows 11"],
+        ["Annuaire et services", "Domaine BioVision.com : AD DS, DNS, DHCP"],
+        ["Pare-feu", "pfSense, LAN 172.20.0.1"],
+      ],
+      workPerformed: [
+        "Création et configuration des machines virtuelles.",
+        "Adressage du serveur SrvBio en 172.20.0.10.",
+        "Installation et configuration d'Active Directory, avec création des unités d'organisation, des utilisateurs et des groupes.",
+        "Installation et configuration du service DHCP, avec sept étendues créées.",
+        "Attribution d'une adresse DHCP au poste Windows 11, puis intégration du poste au domaine.",
+        "Installation de pfSense : LAN en 172.20.0.1, DHCP désactivé, WAN déconnecté pendant les tests.",
+      ],
+      outcome:
+        "La chaîne principale est vérifiée : le poste Windows 11 reçoit une adresse par DHCP, rejoint le domaine et l'authentification d'un utilisateur du domaine fonctionne.",
+      limitations: biovisionLimits,
+      remaining: [
+        "Configurer les VLAN et le routage inter-VLAN.",
+        "Configurer le relais DHCP.",
+        "Mettre en place le serveur DNS secondaire sous Debian.",
+        "Tester les six autres étendues DHCP.",
+        "Finaliser les règles pfSense et les affectations de groupes.",
+      ],
+    },
+    technologies: [
+      "VMware",
+      "Windows Server 2025",
+      "Windows 11",
+      "Active Directory",
+      "DNS",
+      "DHCP",
+      "pfSense",
+    ],
+    status: "partial",
+    results: [
+      "DHCP : une étendue validée ; PC-ADMIN01 a reçu une adresse.",
+      "Domaine : PC-ADMIN01 est intégré à BioVision.com.",
+      "Authentification : la connexion d'un utilisateur du domaine est vérifiée.",
+      "Contrôles réseau et DNS menés avec ipconfig, ping, nslookup et whoami.",
+    ],
+    limitations: biovisionLimits,
+    mediaIds: [],
+    relatedProjectSlugs: [],
+    contentStatus: "draft",
   },
 ];
 

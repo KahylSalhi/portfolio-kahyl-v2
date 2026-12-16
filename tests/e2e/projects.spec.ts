@@ -8,6 +8,7 @@ const slugs = [
   "linux-diagnostic",
   "vigilflow",
   "bash-user-manager",
+  "biovision",
 ];
 
 for (const slug of slugs) {
@@ -30,48 +31,34 @@ for (const slug of slugs) {
   });
 }
 
-test("project case studies feature only their approved media and captions", async ({
+test("project case studies feature only their published gallery captures", async ({
   page,
 }) => {
-  const mediaProjects = [
-    {
-      slug: "password-checker",
-      src: "/assets/images/projects/password-checker-code.png",
-      caption: /Extrait du script/,
-    },
-    {
-      slug: "cisco-rip",
-      src: "/assets/images/projects/cisco-topology.png",
-      caption: /Topologie présentée/,
-    },
-    {
-      slug: "vigilflow",
-      src: "/assets/images/projects/vigilflow-chart.png",
-      caption: /Écran du graphique de démonstration/,
-    },
-    {
-      slug: "bash-user-manager",
-      src: "/assets/images/projects/bash-user-manager-code.png",
-      caption: /Extrait de code sans/,
-    },
+  const expected = [
+    { slug: "password-checker", count: 8, first: /mdp-interface-1387\.webp$/ },
+    { slug: "cisco-rip", count: 4, first: /cisco-topologie-1600\.webp$/ },
+    { slug: "vigilflow", count: 5, first: /vigilflow-connexion-837\.webp$/ },
+    { slug: "bash-user-manager", count: 7, first: /bash-creation-code-1188\.webp$/ },
   ];
 
-  for (const project of mediaProjects) {
+  for (const project of expected) {
     await page.goto(`/projets/${project.slug}`);
-    const gallery = page.getByRole("region", { name: "Visuels du projet" });
-    const figure = gallery.locator("figure");
+    const gallery = page.getByRole("region", { name: "Captures du projet" });
+    const figures = gallery.locator("figure");
 
-    await expect(figure).toHaveCount(1);
-    await expect(figure.locator("img")).toHaveAttribute("src", project.src);
-    await expect(figure.locator("img")).toHaveAttribute("alt", /.+/);
-    await expect(figure.locator("figcaption")).toContainText(project.caption);
-    await expect(figure.locator(".project-detail__figure-index")).toHaveText(
-      "VISUEL / 01",
-    );
+    await expect(figures).toHaveCount(project.count);
+    await expect(figures.first().locator("img")).toHaveAttribute("src", project.first);
+    const sources = await gallery
+      .locator("img")
+      .evaluateAll((images) => images.map((image) => image.getAttribute("src") ?? ""));
+    expect(
+      sources.every((src) => src.startsWith(`/assets/images/projects/${project.slug}/`)),
+    ).toBe(true);
+    await expect(figures.first().locator("figcaption")).toContainText("01 /");
   }
 });
 
-test("case-study media remains legible on a portrait phone with reduced motion", async ({
+test("case-study captures remain legible on a portrait phone with reduced motion", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 800 });
@@ -84,20 +71,28 @@ test("case-study media remains legible on a portrait phone with reduced motion",
   expect(documentWidth).toBeLessThanOrEqual(360);
 
   const figure = page
-    .getByRole("region", { name: "Visuels du projet" })
-    .locator("figure");
+    .getByRole("region", { name: "Captures du projet" })
+    .locator("figure")
+    .first();
   await figure.scrollIntoViewIfNeeded();
   await expect(figure.locator("img")).toBeVisible();
   await expect(figure.locator("figcaption")).toBeVisible();
   await expect(figure.locator("img")).toHaveCSS("opacity", "1");
 });
 
-test("project previews reveal only the matching reviewed image on hover and focus", async ({
+test("project panels show the matching reviewed media before interaction", async ({
   page,
 }) => {
   await page.goto("/projets");
 
-  await expect(page.locator(".project-index > li")).toHaveCount(7);
+  await expect(page.locator(".project-index > li")).toHaveCount(8);
+  await expect(
+    page.getByRole("heading", { name: "Des idées mises à l’épreuve." }),
+  ).toBeVisible();
+  await expect(page.locator(".projects-hero")).toHaveCSS(
+    "background-color",
+    "rgb(24, 24, 24)",
+  );
   const passwordProject = page.getByRole("link", {
     name: /Testeur de mot de passe/,
   });
@@ -106,18 +101,29 @@ test("project previews reveal only the matching reviewed image on hover and focu
     passwordProject.locator(".project-card__technology"),
   ).toHaveText(["HTML", "CSS", "JavaScript"]);
   await passwordProject.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(450);
+  await expect(passwordProject.locator("xpath=..")).toHaveCSS(
+    "transform",
+    "none",
+  );
   const beforeHover = await passwordProject.boundingBox();
 
   await expect(passwordPreview.locator("img")).toHaveAttribute(
     "src",
     "/assets/images/projects/password-checker-code.png",
   );
-  await expect(passwordPreview).toHaveCSS("opacity", "0");
+  await expect(passwordPreview).toHaveCSS("opacity", "1");
   await passwordProject.hover();
   await expect(passwordPreview).toHaveCSS("opacity", "1");
   const afterHover = await passwordProject.boundingBox();
-  expect(afterHover).toEqual(beforeHover);
+  expect({
+    x: afterHover?.x,
+    width: afterHover?.width,
+    height: afterHover?.height,
+  }).toEqual({
+    x: beforeHover?.x,
+    width: beforeHover?.width,
+    height: beforeHover?.height,
+  });
 
   await page.mouse.move(0, 0);
   let projectFocused = false;
@@ -171,4 +177,16 @@ test("the static not-found document links back to working pages", async ({
   await expect(
     page.getByRole("link", { name: "Voir les projets" }),
   ).toHaveAttribute("href", "/projets");
+});
+
+test("project list shows the evidence-based statuses", async ({ page }) => {
+  await page.goto("/projets");
+  for (const title of [
+    "Script de surveillance réseau",
+    "Script de diagnostic Linux",
+    "Automatisation Bash et gestionnaire d’utilisateurs",
+  ]) {
+    const card = page.locator(".project-index__item").filter({ hasText: title });
+    await expect(card).toContainText("Démonstration réalisée");
+  }
 });

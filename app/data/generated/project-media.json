@@ -1,0 +1,503 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-10T21:03:22.212Z",
+  "media": {
+    "mdp-interface": {
+      "width": 1387,
+      "height": 671,
+      "variants": [
+        {
+          "width": 960,
+          "height": 464,
+          "src": "/assets/images/projects/password-checker/mdp-interface-960.webp",
+          "bytes": 13826,
+          "mode": "lossy"
+        },
+        {
+          "width": 1387,
+          "height": 671,
+          "src": "/assets/images/projects/password-checker/mdp-interface-1387.webp",
+          "bytes": 22524,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "mdp-analyse-code": {
+      "width": 717,
+      "height": 388,
+      "variants": [
+        {
+          "width": 717,
+          "height": 388,
+          "src": "/assets/images/projects/password-checker/mdp-analyse-code-717.webp",
+          "bytes": 8072,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "mdp-afficher-code": {
+      "width": 859,
+      "height": 238,
+      "variants": [
+        {
+          "width": 859,
+          "height": 238,
+          "src": "/assets/images/projects/password-checker/mdp-afficher-code-859.webp",
+          "bytes": 5938,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "mdp-critere-code": {
+      "width": 867,
+      "height": 166,
+      "variants": [
+        {
+          "width": 867,
+          "height": 166,
+          "src": "/assets/images/projects/password-checker/mdp-critere-code-867.webp",
+          "bytes": 5194,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "mdp-resultat-tres-faible": {
+      "width": 1322,
+      "height": 812,
+      "variants": [
+        {
+          "width": 1322,
+          "height": 812,
+          "src": "/assets/images/projects/password-checker/mdp-resultat-tres-faible-1322.webp",
+          "bytes": 28454,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "mdp-resultat-faible": {
+      "width": 1142,
+      "height": 813,
+      "variants": [
+        {
+          "width": 1142,
+          "height": 813,
+          "src": "/assets/images/projects/password-checker/mdp-resultat-faible-1142.webp",
+          "bytes": 27466,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "mdp-resultat-fort": {
+      "width": 1144,
+      "height": 797,
+      "variants": [
+        {
+          "width": 1144,
+          "height": 797,
+          "src": "/assets/images/projects/password-checker/mdp-resultat-fort-1144.webp",
+          "bytes": 27540,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "mdp-resultat-tres-fort": {
+      "width": 1149,
+      "height": 795,
+      "variants": [
+        {
+          "width": 1149,
+          "height": 795,
+          "src": "/assets/images/projects/password-checker/mdp-resultat-tres-fort-1149.webp",
+          "bytes": 26956,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "cisco-topologie": {
+      "width": 1600,
+      "height": 599,
+      "variants": [
+        {
+          "width": 960,
+          "height": 360,
+          "src": "/assets/images/projects/cisco-rip/cisco-topologie-960.webp",
+          "bytes": 13212,
+          "mode": "lossy"
+        },
+        {
+          "width": 1600,
+          "height": 599,
+          "src": "/assets/images/projects/cisco-rip/cisco-topologie-1600.webp",
+          "bytes": 25132,
+          "mode": "lossy"
+        }
+      ]
+    },
+    "cisco-router0-config": {
+      "width": 931,
+      "height": 851,
+      "variants": [
+        {
+          "width": 931,
+          "height": 851,
+          "src": "/assets/images/projects/cisco-rip/cisco-router0-config-931.webp",
+          "bytes": 10940,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "cisco-router3-config": {
+      "width": 966,
+      "height": 890,
+      "variants": [
+        {
+          "width": 966,
+          "height": 890,
+          "src": "/assets/images/projects/cisco-rip/cisco-router3-config-966.webp",
+          "bytes": 10164,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "cisco-ping-pc1": {
+      "width": 674,
+      "height": 802,
+      "variants": [
+        {
+          "width": 674,
+          "height": 802,
+          "src": "/assets/images/projects/cisco-rip/cisco-ping-pc1-674.webp",
+          "bytes": 9306,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "assistant-interface": {
+      "width": 1160,
+      "height": 693,
+      "variants": [
+        {
+          "width": 1160,
+          "height": 693,
+          "src": "/assets/images/projects/system-network-diagnostic/assistant-interface-1160.webp",
+          "bytes": 27408,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "assistant-analyser-code": {
+      "width": 947,
+      "height": 229,
+      "variants": [
+        {
+          "width": 947,
+          "height": 229,
+          "src": "/assets/images/projects/system-network-diagnostic/assistant-analyser-code-947.webp",
+          "bytes": 15310,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "assistant-regle-ping-code": {
+      "width": 1095,
+      "height": 360,
+      "variants": [
+        {
+          "width": 1095,
+          "height": 360,
+          "src": "/assets/images/projects/system-network-diagnostic/assistant-regle-ping-code-1095.webp",
+          "bytes": 14204,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "assistant-regle-dns-code": {
+      "width": 1257,
+      "height": 356,
+      "variants": [
+        {
+          "width": 1257,
+          "height": 356,
+          "src": "/assets/images/projects/system-network-diagnostic/assistant-regle-dns-code-1257.webp",
+          "bytes": 17920,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "assistant-resultat": {
+      "width": 949,
+      "height": 676,
+      "variants": [
+        {
+          "width": 949,
+          "height": 676,
+          "src": "/assets/images/projects/system-network-diagnostic/assistant-resultat-949.webp",
+          "bytes": 20286,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "surveillance-code": {
+      "width": 922,
+      "height": 818,
+      "variants": [
+        {
+          "width": 922,
+          "height": 818,
+          "src": "/assets/images/projects/network-monitor/surveillance-code-922.webp",
+          "bytes": 12904,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "surveillance-execution": {
+      "width": 850,
+      "height": 411,
+      "variants": [
+        {
+          "width": 850,
+          "height": 411,
+          "src": "/assets/images/projects/network-monitor/surveillance-execution-850.webp",
+          "bytes": 6426,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "diagnostic-code": {
+      "width": 521,
+      "height": 834,
+      "variants": [
+        {
+          "width": 521,
+          "height": 834,
+          "src": "/assets/images/projects/linux-diagnostic/diagnostic-code-521.webp",
+          "bytes": 8732,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "diagnostic-execution-reseau": {
+      "width": 1067,
+      "height": 616,
+      "variants": [
+        {
+          "width": 1067,
+          "height": 616,
+          "src": "/assets/images/projects/linux-diagnostic/diagnostic-execution-reseau-1067.webp",
+          "bytes": 13974,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "diagnostic-execution-disque-ram": {
+      "width": 1254,
+      "height": 759,
+      "variants": [
+        {
+          "width": 1254,
+          "height": 759,
+          "src": "/assets/images/projects/linux-diagnostic/diagnostic-execution-disque-ram-1254.webp",
+          "bytes": 17452,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "diagnostic-execution-processus": {
+      "width": 1600,
+      "height": 264,
+      "variants": [
+        {
+          "width": 960,
+          "height": 158,
+          "src": "/assets/images/projects/linux-diagnostic/diagnostic-execution-processus-960.webp",
+          "bytes": 28190,
+          "mode": "lossless"
+        },
+        {
+          "width": 1600,
+          "height": 264,
+          "src": "/assets/images/projects/linux-diagnostic/diagnostic-execution-processus-1600.webp",
+          "bytes": 48526,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "vigilflow-connexion": {
+      "width": 837,
+      "height": 696,
+      "variants": [
+        {
+          "width": 837,
+          "height": 696,
+          "src": "/assets/images/projects/vigilflow/vigilflow-connexion-837.webp",
+          "bytes": 15010,
+          "mode": "lossy"
+        }
+      ]
+    },
+    "vigilflow-tableau-de-bord": {
+      "width": 1600,
+      "height": 719,
+      "variants": [
+        {
+          "width": 960,
+          "height": 431,
+          "src": "/assets/images/projects/vigilflow/vigilflow-tableau-de-bord-960.webp",
+          "bytes": 57000,
+          "mode": "lossless"
+        },
+        {
+          "width": 1600,
+          "height": 719,
+          "src": "/assets/images/projects/vigilflow/vigilflow-tableau-de-bord-1600.webp",
+          "bytes": 117600,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "vigilflow-ajout-machine": {
+      "width": 1600,
+      "height": 562,
+      "variants": [
+        {
+          "width": 960,
+          "height": 337,
+          "src": "/assets/images/projects/vigilflow/vigilflow-ajout-machine-960.webp",
+          "bytes": 49644,
+          "mode": "lossless"
+        },
+        {
+          "width": 1600,
+          "height": 562,
+          "src": "/assets/images/projects/vigilflow/vigilflow-ajout-machine-1600.webp",
+          "bytes": 104858,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "vigilflow-graphique": {
+      "width": 1580,
+      "height": 858,
+      "variants": [
+        {
+          "width": 960,
+          "height": 521,
+          "src": "/assets/images/projects/vigilflow/vigilflow-graphique-960.webp",
+          "bytes": 19434,
+          "mode": "lossy"
+        },
+        {
+          "width": 1580,
+          "height": 858,
+          "src": "/assets/images/projects/vigilflow/vigilflow-graphique-1580.webp",
+          "bytes": 48658,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "vigilflow-equipements": {
+      "width": 1478,
+      "height": 743,
+      "variants": [
+        {
+          "width": 1478,
+          "height": 743,
+          "src": "/assets/images/projects/vigilflow/vigilflow-equipements-1478.webp",
+          "bytes": 29528,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "bash-creation-code": {
+      "width": 1188,
+      "height": 861,
+      "variants": [
+        {
+          "width": 1188,
+          "height": 861,
+          "src": "/assets/images/projects/bash-user-manager/bash-creation-code-1188.webp",
+          "bytes": 14718,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "bash-suppression-liste-code": {
+      "width": 1179,
+      "height": 626,
+      "variants": [
+        {
+          "width": 1179,
+          "height": 626,
+          "src": "/assets/images/projects/bash-user-manager/bash-suppression-liste-code-1179.webp",
+          "bytes": 13904,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "bash-menu-code": {
+      "width": 976,
+      "height": 746,
+      "variants": [
+        {
+          "width": 976,
+          "height": 746,
+          "src": "/assets/images/projects/bash-user-manager/bash-menu-code-976.webp",
+          "bytes": 11154,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "bash-creation-execution": {
+      "width": 937,
+      "height": 890,
+      "variants": [
+        {
+          "width": 937,
+          "height": 890,
+          "src": "/assets/images/projects/bash-user-manager/bash-creation-execution-937.webp",
+          "bytes": 10416,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "bash-suppression-execution": {
+      "width": 692,
+      "height": 858,
+      "variants": [
+        {
+          "width": 692,
+          "height": 858,
+          "src": "/assets/images/projects/bash-user-manager/bash-suppression-execution-692.webp",
+          "bytes": 8170,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "bash-liste-execution": {
+      "width": 669,
+      "height": 544,
+      "variants": [
+        {
+          "width": 669,
+          "height": 544,
+          "src": "/assets/images/projects/bash-user-manager/bash-liste-execution-669.webp",
+          "bytes": 5912,
+          "mode": "lossless"
+        }
+      ]
+    },
+    "bash-sortie-execution": {
+      "width": 683,
+      "height": 344,
+      "variants": [
+        {
+          "width": 683,
+          "height": 344,
+          "src": "/assets/images/projects/bash-user-manager/bash-sortie-execution-683.webp",
+          "bytes": 5040,
+          "mode": "lossless"
+        }
+      ]
+    }
+  }
+}
