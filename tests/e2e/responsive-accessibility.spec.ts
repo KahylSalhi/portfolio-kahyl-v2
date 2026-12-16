@@ -14,6 +14,7 @@ const paths = [
   "/projets/linux-diagnostic",
   "/projets/vigilflow",
   "/projets/bash-user-manager",
+  "/projets/biovision",
 ];
 
 test("all required routes fit mobile, tablet, and desktop viewports", async ({

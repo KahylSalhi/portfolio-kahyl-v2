@@ -15,6 +15,7 @@ const paths = [
   "/projets/linux-diagnostic",
   "/projets/vigilflow",
   "/projets/bash-user-manager",
+  "/projets/biovision",
 ];
 
 for (const path of paths) {

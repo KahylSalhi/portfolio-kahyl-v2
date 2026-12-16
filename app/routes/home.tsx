@@ -143,8 +143,8 @@ export default function Home() {
             </div>
 
             <div className="home-projects__footer">
-              <span className="mono">Sélection / 03—07</span>
-              <SectionLink href="/projets">Voir les sept projets</SectionLink>
+              <span className="mono">Sélection / 03—08</span>
+              <SectionLink href="/projets">Voir les huit projets</SectionLink>
             </div>
           </Reveal>
         </section>

@@ -4,8 +4,8 @@ import { getProjectGallery } from "../../app/data/galleries";
 import { isSafeProjectSlug } from "../../app/data/types";
 
 describe("portfolio project content", () => {
-  it("contains the seven stable, URL-safe case-study slugs", () => {
-    expect(projects).toHaveLength(7);
+  it("contains the eight stable, URL-safe case-study slugs", () => {
+    expect(projects).toHaveLength(8);
     expect(projects.every((project) => isSafeProjectSlug(project.slug))).toBe(
       true,
     );
@@ -17,6 +17,7 @@ describe("portfolio project content", () => {
       "linux-diagnostic",
       "vigilflow",
       "bash-user-manager",
+      "biovision",
     ]);
   });
 
@@ -38,6 +39,8 @@ describe("portfolio project content", () => {
     expect(getProjectBySlug("password-checker")?.status).toBe("working-demo");
     expect(getProjectBySlug("cisco-rip")?.status).toBe("simulation");
     expect(getProjectBySlug("vigilflow")?.status).toBe("prototype");
+    expect(getProjectBySlug("biovision")?.status).toBe("partial");
+    expect(getProjectBySlug("biovision")?.statusLabel).toBe("Partiellement réalisé");
     expect(
       projects.filter((project) => project.status === "operational"),
     ).toHaveLength(0);
@@ -105,7 +108,7 @@ describe("evidence-based project content (spec 002)", () => {
   it("lists each project's gallery captures as its media ids", () => {
     for (const project of projects) {
       expect(project.mediaIds).toEqual(
-        getProjectGallery(project.slug)?.items.map((item) => item.id),
+        getProjectGallery(project.slug)?.items.map((item) => item.id) ?? [],
       );
     }
   });

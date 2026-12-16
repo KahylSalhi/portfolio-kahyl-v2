@@ -54,6 +54,14 @@ const bashLimits = [
   "Une seule entrée est présentée : la carte « scripts Bash pour automatisation » de l'ancien portfolio renvoie à cette page, et l'existence d'une réalisation distincte n'est pas établie.",
 ];
 
+const biovisionLimits = [
+  "Sept étendues DHCP sont créées, mais une seule est validée par les tests.",
+  "Le WAN de pfSense était déconnecté pendant les tests : l'accès à Internet n'a pas été testé.",
+  "Certaines règles pfSense et affectations de groupes ne sont pas entièrement validées.",
+  "Environnement de préparation virtualisé, et non une infrastructure en production.",
+  "Aucune capture n'est publiée : la fiche repose sur la description de la réalisation.",
+];
+
 export const projects: Project[] = [
   {
     slug: "password-checker",
@@ -345,6 +353,68 @@ export const projects: Project[] = [
           "Extrait de code : création d'un compte après vérification de son existence.",
       },
     ],
+  },
+  {
+    slug: "biovision",
+    title: "BioVision — Déploiement d'une infrastructure réseau virtualisée",
+    summary:
+      "Préparation au BTS blanc sous VMware : domaine Active Directory, DNS, DHCP, poste Windows 11 et pare-feu pfSense.",
+    statusLabel: "Partiellement réalisé",
+    caseStudy: {
+      context:
+        "Projet réalisé pour la préparation au BTS blanc : monter sous VMware une infrastructure réseau virtualisée autour du domaine Active Directory BioVision.com.",
+      objectives: [
+        "Déployer un domaine Active Directory avec ses services DNS et DHCP.",
+        "Raccorder un poste Windows 11 au domaine et y authentifier un utilisateur.",
+        "Placer un pare-feu pfSense sur le réseau.",
+        "Segmenter le réseau en VLAN avec routage inter-VLAN, relais DHCP et DNS secondaire.",
+      ],
+      environment: [
+        ["Virtualisation", "VMware, réseau VMnet1 en 172.20.0.0/24"],
+        ["Serveur", "SrvBio, Windows Server 2025, 172.20.0.10"],
+        ["Poste client", "PC-ADMIN01, Windows 11"],
+        ["Annuaire et services", "Domaine BioVision.com : AD DS, DNS, DHCP"],
+        ["Pare-feu", "pfSense, LAN 172.20.0.1"],
+      ],
+      workPerformed: [
+        "Création et configuration des machines virtuelles.",
+        "Adressage du serveur SrvBio en 172.20.0.10.",
+        "Installation et configuration d'Active Directory, avec création des unités d'organisation, des utilisateurs et des groupes.",
+        "Installation et configuration du service DHCP, avec sept étendues créées.",
+        "Attribution d'une adresse DHCP au poste Windows 11, puis intégration du poste au domaine.",
+        "Installation de pfSense : LAN en 172.20.0.1, DHCP désactivé, WAN déconnecté pendant les tests.",
+      ],
+      outcome:
+        "La chaîne principale est vérifiée : le poste Windows 11 reçoit une adresse par DHCP, rejoint le domaine et l'authentification d'un utilisateur du domaine fonctionne.",
+      limitations: biovisionLimits,
+      remaining: [
+        "Configurer les VLAN et le routage inter-VLAN.",
+        "Configurer le relais DHCP.",
+        "Mettre en place le serveur DNS secondaire sous Debian.",
+        "Tester les six autres étendues DHCP.",
+        "Finaliser les règles pfSense et les affectations de groupes.",
+      ],
+    },
+    technologies: [
+      "VMware",
+      "Windows Server 2025",
+      "Windows 11",
+      "Active Directory",
+      "DNS",
+      "DHCP",
+      "pfSense",
+    ],
+    status: "partial",
+    results: [
+      "DHCP : une étendue validée ; PC-ADMIN01 a reçu une adresse.",
+      "Domaine : PC-ADMIN01 est intégré à BioVision.com.",
+      "Authentification : la connexion d'un utilisateur du domaine est vérifiée.",
+      "Contrôles réseau et DNS menés avec ipconfig, ping, nslookup et whoami.",
+    ],
+    limitations: biovisionLimits,
+    mediaIds: [],
+    relatedProjectSlugs: [],
+    contentStatus: "draft",
   },
 ];
 

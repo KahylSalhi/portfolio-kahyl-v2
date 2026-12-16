@@ -9,7 +9,7 @@ export const meta: MetaFunction = () => [
   {
     name: "description",
     content:
-      "Sept projets de formation autour des systèmes, des réseaux et du développement.",
+      "Huit projets de formation autour des systèmes, des réseaux et du développement.",
   },
 ];
 
@@ -27,19 +27,19 @@ export default function Projects() {
               <span> mises à l’épreuve.</span>
             </h1>
             <p className="projects-hero__description">
-              Études de cas issues du portfolio précédent. Les démonstrations,
-              simulations et informations à confirmer sont signalées comme
-              telles.
+              Études de cas de formation. Les démonstrations, simulations,
+              travaux partiels et informations à confirmer sont signalés comme
+              tels.
             </p>
           </div>
           <div aria-hidden="true" className="projects-hero__count">
-            <span>07</span>
+            <span>{String(projects.length).padStart(2, "0")}</span>
             <i />
             <i />
             <i />
           </div>
           <div className="projects-hero__footer mono">
-            <span>01 — 07 / Études de cas</span>
+            <span>01 — {String(projects.length).padStart(2, "0")} / Études de cas</span>
             <span>Systèmes · Réseaux · Développement</span>
           </div>
         </section>
@@ -47,7 +47,7 @@ export default function Projects() {
           <span>Index des projets</span>
           <span>Ouvrir une étude ↘</span>
         </div>
-        <ol aria-label="Sept projets" className="project-index">
+        <ol aria-label="Huit projets" className="project-index">
           {projects.map((project, index) => (
             <li className="project-index__item" key={project.slug}>
               <Reveal>

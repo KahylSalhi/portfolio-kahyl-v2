@@ -16,5 +16,6 @@ export default {
     "/projets/linux-diagnostic",
     "/projets/vigilflow",
     "/projets/bash-user-manager",
+    "/projets/biovision",
   ],
 } satisfies Config;

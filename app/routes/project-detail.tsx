@@ -1,5 +1,7 @@
 import type { MetaFunction } from "react-router";
 import { Link, useLoaderData } from "react-router";
+import { BioVisionTopology } from "../components/editorial/BioVisionTopology";
+import { DevelopedSkills } from "../components/editorial/DevelopedSkills";
 import { PageLayout } from "../components/editorial/PageLayout";
 import { VerifiedAddressingPlan } from "../components/editorial/VerifiedAddressingPlan";
 import { ProjectGallery } from "../components/gallery/ProjectGallery";
@@ -7,6 +9,7 @@ import { useGalleryController } from "../components/gallery/useGalleryController
 import { ciscoAddressingPlan } from "../data/cisco-rip-evidence";
 import { getProjectGallery } from "../data/galleries";
 import { getProjectBySlug, projects } from "../data/projects";
+import { projectSkills } from "../data/project-skills";
 import type { ProjectStatus } from "../data/types";
 
 export async function loader({ params }: { params: { slug?: string } }) {
@@ -38,6 +41,7 @@ const statusMarker: Record<ProjectStatus, string> = {
   prototype: "filled",
   operational: "filled",
   simulation: "outline",
+  partial: "coral",
   unverified: "coral",
 };
 
@@ -64,6 +68,8 @@ export default function ProjectDetail() {
   const next = projects[position + 1];
   const evidence = gallery?.stages ?? [];
   const showPlan = project.slug === "cisco-rip" && gallery;
+  const { environment, remaining } = project.caseStudy;
+  const isBioVision = project.slug === "biovision";
 
   return (
     <PageLayout>
@@ -75,7 +81,15 @@ export default function ProjectDetail() {
         <header className="case-thread__header">
           <span aria-hidden="true" className="case-thread__node case-thread__node--head" />
           <p className="case-thread__path">/projets/{project.slug}</p>
-          <h1 className="case-thread__title">{project.title}</h1>
+          <h1
+            className={
+              project.title.length > 55
+                ? "case-thread__title case-thread__title--long"
+                : "case-thread__title"
+            }
+          >
+            {project.title}
+          </h1>
           <div className="case-thread__intro">
             <p className="case-thread__summary">{project.summary}</p>
             <dl className="case-thread__facts">
@@ -99,6 +113,12 @@ export default function ProjectDetail() {
                   </ul>
                 </dd>
               </div>
+              {!gallery ? (
+                <div>
+                  <dt>Preuves disponibles</dt>
+                  <dd>Aucune capture publiée</dd>
+                </div>
+              ) : null}
               {evidence.length ? (
                 <div>
                   <dt>Preuves disponibles</dt>
@@ -151,10 +171,28 @@ export default function ProjectDetail() {
             </div>
           </section>
 
+          {environment ? (
+            <section aria-labelledby="case-environment" className="case-thread__section">
+              <span aria-hidden="true" className="case-thread__node" />
+              <h2 id="case-environment">Environnement technique</h2>
+              <dl className="case-thread__environment">
+                {environment.map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ) : null}
+
           <section aria-labelledby="case-work" className="case-thread__section">
             <span aria-hidden="true" className="case-thread__node" />
-            <h2 id="case-work">Démarche</h2>
+            <h2 id="case-work">
+              {isBioVision ? "Architecture et étapes réalisées" : "Démarche"}
+            </h2>
             <div className="case-thread__body">
+              {isBioVision ? <BioVisionTopology /> : null}
               <ul>
                 {project.caseStudy.workPerformed.map((item) => (
                   <li key={item}>{item}</li>
@@ -165,7 +203,9 @@ export default function ProjectDetail() {
 
           <section aria-labelledby="case-results" className="case-thread__section">
             <span aria-hidden="true" className="case-thread__node" />
-            <h2 id="case-results">Résultat</h2>
+            <h2 id="case-results">
+              {isBioVision ? "Tests et résultats vérifiés" : "Résultat"}
+            </h2>
             <div className="case-thread__body">
               {project.caseStudy.outcome ? <p>{project.caseStudy.outcome}</p> : null}
               <ul>
@@ -176,12 +216,20 @@ export default function ProjectDetail() {
             </div>
           </section>
 
+          <DevelopedSkills
+            items={gallery?.items ?? []}
+            onShowSource={controller.open}
+            skills={projectSkills[project.slug]}
+          />
+
           <section
             aria-labelledby="case-limitations"
             className="case-thread__section case-thread__section--limits"
           >
             <span aria-hidden="true" className="case-thread__node case-thread__node--limits" />
-            <h2 id="case-limitations">Limites</h2>
+            <h2 id="case-limitations">
+              {remaining ? "Difficultés et limites" : "Limites"}
+            </h2>
             <div className="case-thread__body">
               <ul>
                 {project.limitations.map((item) => (
@@ -190,6 +238,20 @@ export default function ProjectDetail() {
               </ul>
             </div>
           </section>
+
+          {remaining ? (
+            <section aria-labelledby="case-remaining" className="case-thread__section">
+              <span aria-hidden="true" className="case-thread__node case-thread__node--limits" />
+              <h2 id="case-remaining">Travaux restant à terminer</h2>
+              <div className="case-thread__body">
+                <ul>
+                  {remaining.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          ) : null}
         </div>
 
         <nav aria-label="Autres projets" className="case-thread__siblings">
@@ -209,7 +271,7 @@ export default function ProjectDetail() {
           ) : (
             <Link to="/projets">
               <span>Fin du parcours</span>
-              Revenir aux sept projets
+              Revenir aux huit projets
             </Link>
           )}
         </nav>

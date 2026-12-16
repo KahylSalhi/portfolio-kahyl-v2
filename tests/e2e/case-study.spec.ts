@@ -25,6 +25,7 @@ test("case study reads along the thread: header, evidence, sections, siblings", 
     "Contexte",
     "Démarche",
     "Résultat",
+    "Compétences développées",
     "Limites",
   ]);
   await expect(main.locator(".case-thread__section--limits")).toContainText("WSL2");

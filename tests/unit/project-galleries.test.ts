@@ -25,9 +25,9 @@ describe("published gallery selection", () => {
     expect(items.filter((item) => item.masked)).toHaveLength(9);
   });
 
-  it("covers the seven existing projects in the site order", () => {
+  it("covers every project except BioVision, which has no capture yet", () => {
     expect(selection.projects.map((project) => project.slug)).toEqual(
-      projects.map((project) => project.slug),
+      projects.map((project) => project.slug).filter((slug) => slug !== "biovision"),
     );
   });
 

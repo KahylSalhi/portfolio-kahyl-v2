@@ -3,6 +3,7 @@ export type ProjectStatus =
   | "simulation"
   | "working-demo"
   | "operational"
+  | "partial"
   | "unverified";
 
 export interface Profile {
@@ -47,6 +48,10 @@ export interface ProjectCaseStudy {
   workPerformed: string[];
   outcome?: string;
   limitations: string[];
+  /** Technical environment, as label and value pairs. */
+  environment?: [label: string, value: string][];
+  /** Work still to do on an unfinished project. */
+  remaining?: string[];
 }
 
 export interface ProjectImage {
@@ -156,6 +161,7 @@ const projectStatuses: ProjectStatus[] = [
   "simulation",
   "working-demo",
   "operational",
+  "partial",
   "unverified",
 ];
 

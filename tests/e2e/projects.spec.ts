@@ -8,6 +8,7 @@ const slugs = [
   "linux-diagnostic",
   "vigilflow",
   "bash-user-manager",
+  "biovision",
 ];
 
 for (const slug of slugs) {
@@ -84,7 +85,7 @@ test("project panels show the matching reviewed media before interaction", async
 }) => {
   await page.goto("/projets");
 
-  await expect(page.locator(".project-index > li")).toHaveCount(7);
+  await expect(page.locator(".project-index > li")).toHaveCount(8);
   await expect(
     page.getByRole("heading", { name: "Des idées mises à l’épreuve." }),
   ).toBeVisible();
