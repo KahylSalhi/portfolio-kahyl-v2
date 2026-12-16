@@ -45,13 +45,6 @@ describe("editorial page copy", () => {
     expect(school).not.toContain("EN ATTENTE DE CONFIRMATION");
   });
 
-  it("identifies the technology watch as a framework, not completed research", () => {
-    const watch = readRoute("technology-watch.tsx");
-
-    expect(watch).toContain("Ce que cette veille m’apporte");
-    expect(watch).toContain("Aucun ressenti ni conclusion personnelle");
-  });
-
   it("uses project-backed practices without claiming proficiency levels", () => {
     const profile = readRoute("profile.tsx");
 

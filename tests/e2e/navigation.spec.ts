@@ -11,7 +11,7 @@ const pages = [
   {
     path: "/veille-technologique",
     currentLink: "Veille",
-    heading: "ZERO TRUST.",
+    heading: "PASSKEYS.",
   },
   { path: "/ecole", currentLink: "École", heading: "Mon école et ma formation." },
   { path: "/contact", currentLink: "Contact", heading: "LET'S CONNECT." },

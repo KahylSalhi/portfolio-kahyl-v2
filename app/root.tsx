@@ -6,6 +6,7 @@ import "./styles/global.css";
 import "./styles/typography.css";
 import "./styles/gallery.css";
 import "./styles/direction-a.css";
+import "./styles/passkeys.css";
 
 import { MotionConfig, motion } from "motion/react";
 import type { ReactNode } from "react";
