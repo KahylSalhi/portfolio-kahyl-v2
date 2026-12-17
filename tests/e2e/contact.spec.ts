@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { readFile } from "node:fs/promises";
 
 test("the contact page presents the exact approved contact destinations", async ({
   page,
@@ -44,31 +43,13 @@ test("the contact page presents the exact approved contact destinations", async 
     page.getByText(/en attente de validation|à valider avant publication/i),
   ).toHaveCount(0);
 
-  await expect(page.getByRole("heading", { name: "Mon CV" })).toBeVisible();
+  // Le CV se télécharge depuis la page Profil, plus depuis Contact.
+  await expect(page.getByRole("heading", { name: "Mon CV" })).toHaveCount(0);
   await expect(
     page.getByRole("link", { name: "Télécharger mon CV" }),
-  ).toHaveAttribute("href", "/documents/CV_Kahyl_SALHI.pdf");
-  await expect(
-    page.locator('a[download][href="/documents/CV_Kahyl_SALHI.pdf"]'),
-  ).toHaveCount(1);
-});
-
-test("the approved CV link downloads the PDF", async ({ page }) => {
-  await page.goto("/contact");
-
-  const downloadPromise = page.waitForEvent("download");
-  await page.getByRole("link", { name: "Télécharger mon CV" }).click();
-  const download = await downloadPromise;
-
-  expect(download.suggestedFilename()).toBe("CV_Kahyl_SALHI.pdf");
-  expect(await download.failure()).toBeNull();
-
-  const downloadPath = await download.path();
-  if (!downloadPath) {
-    throw new Error("Playwright did not provide the downloaded CV file.");
-  }
-  const downloadedPdf = await readFile(downloadPath);
-  expect(downloadedPdf.subarray(0, 5).toString()).toBe("%PDF-");
+  ).toHaveCount(0);
+  await expect(page.locator("a[download]")).toHaveCount(0);
+  await expect(page.locator('a[href$=".pdf"]')).toHaveCount(0);
 });
 
 test("contact links have visible hover and keyboard-focus states", async ({

@@ -2,6 +2,7 @@ import type { MetaFunction } from "react-router";
 import { PageIntro } from "../components/editorial/PageIntro";
 import { PageLayout } from "../components/editorial/PageLayout";
 import { Reveal } from "../components/editorial/Reveal";
+import { cvDocument, cvPublicPath } from "../data/contact";
 import {
   documentedPractices,
   educationHistory,
@@ -19,6 +20,13 @@ export const meta: MetaFunction = () => [
 ];
 
 export default function Profile() {
+  const approvedCvDocument =
+    cvDocument.approved === true &&
+    cvDocument.filePresent === true &&
+    cvDocument.publicPath === cvPublicPath
+      ? cvDocument
+      : undefined;
+
   return (
     <PageLayout>
       <main className="page-content" id="contenu">
@@ -36,6 +44,22 @@ export default function Profile() {
               Les travaux présentés ici illustrent les sujets que j’ai abordés
               pendant mon parcours.
             </p>
+            <div className="profile-cv">
+              {approvedCvDocument ? (
+                <a
+                  className="profile-cv__link"
+                  href={approvedCvDocument.publicPath}
+                  download
+                >
+                  Télécharger mon CV
+                  <span aria-hidden="true">↓</span>
+                </a>
+              ) : (
+                <span className="profile-cv__status mono">
+                  EN ATTENTE D’UN PDF VALIDÉ
+                </span>
+              )}
+            </div>
           </section>
         </Reveal>
         <section

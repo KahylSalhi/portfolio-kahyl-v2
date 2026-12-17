@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 
 test("profile presents the confirmed education timeline and current BTS status", async ({
   page,
@@ -39,7 +40,18 @@ test("profile presents the confirmed education timeline and current BTS status",
     page.locator(".profile-experience--other"),
   ).toHaveCount(2);
 
-  await expect(page.getByRole("list", { name: "Parcours scolaire" })).toBeVisible();
+  const education = page.getByRole("list", { name: "Parcours scolaire" });
+  await expect(education).toBeVisible();
+  // Ordre antéchronologique : la formation la plus récente en premier.
+  const educationItems = education.getByRole("listitem");
+  await expect(educationItems).toHaveCount(3);
+  await expect(educationItems.nth(0)).toContainText("BTS SIO — option SISR");
+  await expect(educationItems.nth(0)).toContainText("CFA INSTA");
+  await expect(educationItems.nth(0)).toContainText("Depuis 2025");
+  await expect(educationItems.nth(1)).toContainText("BUT Informatique");
+  await expect(educationItems.nth(1)).toContainText("2023 — 2024");
+  await expect(educationItems.nth(2)).toContainText("BAC STI2D — option SIN");
+  await expect(educationItems.nth(2)).toContainText("2022 — 2023");
   await expect(page.getByText("2022 — 2023")).toBeVisible();
   await expect(page.getByText("2023 — 2024")).toBeVisible();
   await expect(page.getByText("Depuis 2025")).toBeVisible();
@@ -52,6 +64,43 @@ test("profile presents the confirmed education timeline and current BTS status",
       /alternance en informatique, notamment en systèmes, réseaux ou support informatique/i,
     ),
   ).toBeVisible();
+});
+
+test("the CV is downloaded from the profile page", async ({ page }) => {
+  await page.goto("/profil");
+
+  const cvLink = page.getByRole("link", { name: "Télécharger mon CV" });
+  await expect(cvLink).toBeVisible();
+  await expect(cvLink).toHaveAttribute("href", "/documents/CV_Kahyl_SALHI.pdf");
+  await expect(
+    page.locator('a[download][href="/documents/CV_Kahyl_SALHI.pdf"]'),
+  ).toHaveCount(1);
+
+  const downloadPromise = page.waitForEvent("download");
+  await cvLink.click();
+  const download = await downloadPromise;
+
+  expect(download.suggestedFilename()).toBe("CV_Kahyl_SALHI.pdf");
+  expect(await download.failure()).toBeNull();
+
+  const downloadPath = await download.path();
+  if (!downloadPath) {
+    throw new Error("Playwright did not provide the downloaded CV file.");
+  }
+  const downloadedPdf = await readFile(downloadPath);
+  expect(downloadedPdf.subarray(0, 5).toString()).toBe("%PDF-");
+});
+
+test("the CV link is reachable and visible on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/profil");
+
+  const cvLink = page.getByRole("link", { name: "Télécharger mon CV" });
+  await cvLink.scrollIntoViewIfNeeded();
+  await expect(cvLink).toBeVisible();
+  await cvLink.focus();
+  await expect(cvLink).toBeFocused();
+  await expect(cvLink).toHaveCSS("outline-style", "solid");
 });
 
 test("profile experiences remain available with reduced motion enabled", async ({

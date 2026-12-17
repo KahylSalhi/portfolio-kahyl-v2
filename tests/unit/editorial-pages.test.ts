@@ -17,12 +17,15 @@ describe("editorial page copy", () => {
     const profile = readRoute("profile.tsx");
 
     expect(educationHistory).toHaveLength(3);
+    // Ordre antéchronologique : la formation la plus récente en premier.
     expect(educationHistory[0]).toMatchObject({
-      title: "BAC STI2D — option SIN",
-      startDate: "2022",
-      endDate: "2023",
-      status: "attended",
+      title: "BTS SIO — option SISR",
+      institution: "CFA INSTA",
+      startDate: "2025",
+      status: "current",
+      description: expect.stringContaining("deuxième année"),
     });
+    expect(educationHistory[0].endDate).toBeUndefined();
     expect(educationHistory[1]).toMatchObject({
       title: "BUT Informatique — une année",
       startDate: "2023",
@@ -30,13 +33,11 @@ describe("editorial page copy", () => {
       status: "attended",
     });
     expect(educationHistory[2]).toMatchObject({
-      title: "BTS SIO — option SISR",
-      institution: "CFA INSTA",
-      startDate: "2025",
-      status: "current",
-      description: expect.stringContaining("deuxième année"),
+      title: "BAC STI2D — option SIN",
+      startDate: "2022",
+      endDate: "2023",
+      status: "attended",
     });
-    expect(educationHistory[2].endDate).toBeUndefined();
     expect(profile).toContain("Parcours scolaire");
     expect(profileData.headline).toContain("Étudiant en deuxième année");
     expect(profile).not.toContain("Diplôme obtenu");

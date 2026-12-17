@@ -38,10 +38,10 @@ export function SiteNavigation() {
         <NavLink end to="/">
           Accueil
         </NavLink>
-        <NavLink to="/projets">Projets</NavLink>
         <NavLink to="/profil">Profil</NavLink>
-        <NavLink to="/veille-technologique">Veille</NavLink>
+        <NavLink to="/projets">Projets</NavLink>
         <NavLink to="/ecole">École</NavLink>
+        <NavLink to="/veille-technologique">Veille</NavLink>
         <NavLink className="site-nav__contact" to="/contact">
           Contact
         </NavLink>

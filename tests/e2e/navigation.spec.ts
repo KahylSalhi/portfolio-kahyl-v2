@@ -37,6 +37,72 @@ for (const item of pages) {
   });
 }
 
+const expectedNavigation = [
+  { name: "Accueil", href: "/" },
+  { name: "Profil", href: "/profil" },
+  { name: "Projets", href: "/projets" },
+  { name: "École", href: "/ecole" },
+  { name: "Veille", href: "/veille-technologique" },
+  { name: "Contact", href: "/contact" },
+];
+
+test("the main navigation follows the requested order on desktop", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const links = page
+    .getByRole("navigation", { name: "Navigation principale" })
+    .getByRole("link");
+  await expect(links).toHaveText(expectedNavigation.map((item) => item.name));
+  for (const [index, item] of expectedNavigation.entries()) {
+    await expect(links.nth(index)).toHaveAttribute("href", item.href);
+  }
+});
+
+test("the keyboard Tab order follows the navigation order", async ({ page }) => {
+  await page.goto("/");
+
+  const links = page
+    .getByRole("navigation", { name: "Navigation principale" })
+    .getByRole("link");
+  await links.first().focus();
+  await expect(links.first()).toBeFocused();
+  for (let index = 1; index < expectedNavigation.length; index += 1) {
+    await page.keyboard.press("Tab");
+    await expect(links.nth(index)).toBeFocused();
+  }
+
+  await page.keyboard.press("Shift+Tab");
+  await expect(links.nth(expectedNavigation.length - 2)).toBeFocused();
+});
+
+test("the mobile menu follows the requested order and works with the keyboard", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  // Laisser React s'hydrater : un clic avant l'hydratation serait perdu.
+  await page.waitForLoadState("networkidle");
+
+  const toggle = page.locator(".site-nav__toggle");
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+
+  const links = page
+    .getByRole("navigation", { name: "Navigation principale" })
+    .getByRole("link");
+  await expect(links).toHaveText(expectedNavigation.map((item) => item.name));
+
+  await page.keyboard.press("Tab");
+  await expect(links.first()).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(links.nth(1)).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/profil");
+});
+
 test("the owner's name returns to home", async ({ page }) => {
   await page.goto("/ecole");
   await page.locator(".wordmark").click();
@@ -118,6 +184,8 @@ test("browser back and forward keep route navigation working", async ({
 test("the mobile menu opens and closes after navigation", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
+  // Laisser React s'hydrater : un clic avant l'hydratation serait perdu.
+  await page.waitForLoadState("networkidle");
 
   const menuButton = page.locator(".site-nav__toggle");
   await menuButton.click();

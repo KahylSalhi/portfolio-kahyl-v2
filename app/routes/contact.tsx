@@ -2,11 +2,7 @@ import type { MetaFunction } from "react-router";
 import { Link } from "react-router";
 import { PageLayout } from "../components/editorial/PageLayout";
 import { Reveal } from "../components/editorial/Reveal";
-import {
-  approvedContactChannels,
-  cvDocument,
-  cvPublicPath,
-} from "../data/contact";
+import { approvedContactChannels } from "../data/contact";
 import { profile } from "../data/profile";
 import { isPublishableContactChannel } from "../data/types";
 
@@ -41,12 +37,6 @@ export default function Contact() {
   const approvedChannels = approvedContactChannels.filter(
     isPublishableContactChannel,
   );
-  const approvedCvDocument =
-    cvDocument.approved === true &&
-    cvDocument.filePresent === true &&
-    cvDocument.publicPath === cvPublicPath
-      ? cvDocument
-      : undefined;
 
   return (
     <PageLayout>
@@ -163,32 +153,6 @@ export default function Contact() {
                   );
                 })}
               </ul>
-            </section>
-          </Reveal>
-
-          <Reveal>
-            <section className="contact-cv" aria-labelledby="contact-cv-title">
-              <div>
-                <p className="eyebrow">03 / Dossier de candidature</p>
-                <h2 id="contact-cv-title">Mon CV</h2>
-                <p>
-                  Consultez et téléchargez mon CV au format PDF.
-                </p>
-              </div>
-              {approvedCvDocument ? (
-                <a
-                  className="contact-cv__link"
-                  href={approvedCvDocument.publicPath}
-                  download
-                >
-                  Télécharger mon CV
-                  <span aria-hidden="true">↓</span>
-                </a>
-              ) : (
-                <span className="contact-cv__status mono">
-                  EN ATTENTE D’UN PDF VALIDÉ
-                </span>
-              )}
             </section>
           </Reveal>
         </div>

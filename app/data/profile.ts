@@ -69,13 +69,15 @@ export const professionalExperiences: readonly ProfessionalExperience[] = [
   },
 ];
 
+/** Ordre antéchronologique : la formation la plus récente en premier. */
 export const educationHistory: readonly EducationEntry[] = [
   {
-    id: "sti2d-sin",
-    title: "BAC STI2D — option SIN",
-    startDate: "2022",
-    endDate: "2023",
-    status: "attended",
+    id: "bts-sio-sisr",
+    title: "BTS SIO — option SISR",
+    institution: "CFA INSTA",
+    startDate: "2025",
+    status: "current",
+    description: "Étudiant en deuxième année.",
   },
   {
     id: "but-informatique",
@@ -85,12 +87,11 @@ export const educationHistory: readonly EducationEntry[] = [
     status: "attended",
   },
   {
-    id: "bts-sio-sisr",
-    title: "BTS SIO — option SISR",
-    institution: "CFA INSTA",
-    startDate: "2025",
-    status: "current",
-    description: "Étudiant en deuxième année.",
+    id: "sti2d-sin",
+    title: "BAC STI2D — option SIN",
+    startDate: "2022",
+    endDate: "2023",
+    status: "attended",
   },
 ];
 
