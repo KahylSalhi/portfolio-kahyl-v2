@@ -62,11 +62,12 @@ describe("editorial page copy", () => {
     }
   });
 
-  it("labels project topics as examples, not as the official school curriculum", () => {
+  it("does not repeat the profile's project practices on the school page", () => {
     const school = readRoute("school.tsx");
 
-    expect(school).toContain("Thèmes visibles dans les projets");
-    expect(school).toContain("ne prétend pas");
+    expect(school).not.toContain("documentedPractices");
+    expect(school).not.toContain("Apprendre par la pratique");
+    expect(school).not.toContain("Thèmes visibles dans les projets");
     expect(school).not.toContain("STI2D");
     expect(school).not.toContain("2022");
   });

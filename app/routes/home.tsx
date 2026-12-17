@@ -4,7 +4,6 @@ import { HeroComposition } from "../components/editorial/HeroComposition";
 import { PageLayout } from "../components/editorial/PageLayout";
 import { Reveal } from "../components/editorial/Reveal";
 import { SectionLink } from "../components/navigation/SectionLink";
-import { profile } from "../data/profile";
 import { projects } from "../data/projects";
 
 const featuredProjects = projects
@@ -40,8 +39,11 @@ export default function Home() {
                 <br />
                 Un cap.
               </h2>
-              <p className="home-profile__facts">{profile.headline}</p>
-              <p className="home-profile__goal">{profile.professionalGoal}</p>
+              <p className="home-profile__facts">Du Bac STI2D au BTS SIO SISR.</p>
+              <p className="home-profile__goal">
+                Une année de BUT Informatique, des stages en support
+                informatique et des projets concrets en systèmes et réseaux.
+              </p>
               <SectionLink href="/profil">Découvrir mon profil</SectionLink>
             </div>
           </Reveal>
@@ -161,7 +163,7 @@ export default function Home() {
               <br />
               la suite<span>.</span>
             </h2>
-            <p>{profile.professionalGoal}</p>
+            <p>Une alternance, une question, un projet : le plus simple est de m’écrire.</p>
             <SectionLink href="/contact">Me contacter</SectionLink>
           </Reveal>
         </section>

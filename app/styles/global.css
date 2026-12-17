@@ -1611,6 +1611,17 @@ button:focus-visible {
   font-size: 0.8rem;
 }
 
+.editorial-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.editorial-list__projects {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+}
+
 .watch-method {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

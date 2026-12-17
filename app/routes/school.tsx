@@ -1,8 +1,6 @@
 import type { MetaFunction } from "react-router";
 import { PageIntro } from "../components/editorial/PageIntro";
 import { PageLayout } from "../components/editorial/PageLayout";
-import { documentedPractices } from "../data/profile";
-import { projects } from "../data/projects";
 
 export const meta: MetaFunction = () => [
   { title: "École et parcours — Kahyl Salhi" },
@@ -41,41 +39,6 @@ export default function School() {
               informatique.
             </p>
           </div>
-        </section>
-        <section
-          className="profile-topics"
-          aria-labelledby="school-topics-title"
-        >
-          <p className="eyebrow">Thèmes visibles dans les projets</p>
-          <h2 id="school-topics-title">Apprendre par la pratique.</h2>
-          <p>
-            Mes projets donnent à voir des travaux pratiques autour de
-            l’administration système, du réseau et de la création d’outils.
-            Cette sélection illustre mon travail personnel et ne prétend pas
-            décrire le programme officiel complet du BTS.
-          </p>
-          <ul className="editorial-list">
-            {documentedPractices.map((practice) => (
-              <li key={practice.id}>
-                <strong>{practice.name}</strong>
-                <p>{practice.description}</p>
-                <p>
-                  {practice.projectSlugs.map((slug, index) => {
-                    const project = projects.find(
-                      (candidate) => candidate.slug === slug,
-                    );
-
-                    return project ? (
-                      <span key={project.slug}>
-                        {index > 0 ? ", " : ""}
-                        <a href={`/projets/${project.slug}`}>{project.title}</a>
-                      </span>
-                    ) : null;
-                  })}
-                </p>
-              </li>
-            ))}
-          </ul>
         </section>
       </main>
     </PageLayout>

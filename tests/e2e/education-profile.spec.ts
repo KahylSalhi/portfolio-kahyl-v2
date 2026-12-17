@@ -66,6 +66,20 @@ test("profile presents the confirmed education timeline and current BTS status",
   ).toBeVisible();
 });
 
+test("profile summarizes project practices once, as links to the project sheets", async ({
+  page,
+}) => {
+  await page.goto("/profil");
+
+  const practices = page.locator(".editorial-list li");
+  await expect(practices).toHaveCount(5);
+  await expect(practices.first()).toContainText("Systèmes Linux");
+  await expect(practices.first().getByRole("link")).toHaveCount(1);
+  await expect(
+    page.getByText("Diagnostic système présenté dans un projet"),
+  ).toHaveCount(0);
+});
+
 test("the CV is downloaded from the profile page", async ({ page }) => {
   await page.goto("/profil");
 
@@ -139,7 +153,12 @@ test("school page uses the reviewed local CFA INSTA logo and confirmed details",
   await expect(
     page.getByText(/J’y suis actuellement en deuxième année/i),
   ).toBeVisible();
-  await expect(page.getByText(/programme officiel/i)).toBeVisible();
+  // Les pratiques issues des projets ne sont présentées que sur le Profil.
+  await expect(
+    page.getByRole("heading", { name: "Apprendre par la pratique." }),
+  ).toHaveCount(0);
+  await expect(page.getByText("Systèmes Linux")).toHaveCount(0);
+  await expect(page.locator(".editorial-list")).toHaveCount(0);
   await expect(logo).toHaveJSProperty("naturalWidth", 597);
 });
 

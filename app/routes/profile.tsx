@@ -153,9 +153,7 @@ export default function Profile() {
             {documentedPractices.map((practice) => (
               <li key={practice.id}>
                 <strong>{practice.name}</strong>
-                <p>{practice.description}</p>
-                <p>
-                  Fiches associées :{" "}
+                <span className="editorial-list__projects">
                   {practice.projectSlugs.map((slug, index) => {
                     const project = projects.find(
                       (candidate) => candidate.slug === slug,
@@ -168,7 +166,7 @@ export default function Profile() {
                       </span>
                     ) : null;
                   })}
-                </p>
+                </span>
               </li>
             ))}
           </ul>
